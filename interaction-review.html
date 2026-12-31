@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hero interaction review — Keyi He</title>
+<!-- Review page only. The homepage hero is unchanged. -->
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500&f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--font-sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--yellow); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.ph { background: linear-gradient(transparent 62%, rgba(255,214,10,.55) 0); }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+
+.head { padding: 48px 0 24px; border-bottom: 1px solid var(--line); }
+.tag { display: inline-block; background: var(--yellow); padding: 5px 9px; border-radius: 99px; margin-bottom: 14px; }
+.head h1 { margin: 0 0 10px; font: 500 clamp(30px, 4vw, 52px)/1 var(--font-display); letter-spacing: -.03em; }
+.head p { margin: 0; max-width: 72ch; color: var(--ink-2); }
+
+.bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; padding: 14px 0; background: rgba(250,250,250,.86); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.tabs[hidden] { display: none; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab { padding: 9px 14px; min-height: 40px; border: 1px solid var(--line-strong); border-radius: 99px; background: transparent; font-size: 14px; font-weight: 500; transition: background .18s, border-color .18s; }
+.tab b { font: 500 11px var(--font-mono); margin-right: 6px; }
+.tab:hover { border-color: var(--ink); }
+.tab[aria-pressed="true"] { background: var(--yellow); border-color: var(--ink); }
+.opt { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; min-height: 40px; }
+.opt input { accent-color: var(--ink); width: 16px; height: 16px; }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 99px; overflow: hidden; }
+.seg button { border: 0; background: transparent; padding: 9px 14px; font-size: 14px; min-height: 40px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+#view { padding: 28px 0 8px; }
+.single .stage { height: clamp(460px, 72vh, 700px); }
+.all { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 1000px) { .all { grid-template-columns: 1fr 1fr; } }
+.all .stage { height: 380px; }
+.cell h3 { margin: 0 0 8px; font: 500 15px var(--font-sans); }
+.cell h3 b { font: 500 11px var(--font-mono); background: var(--yellow); padding: 3px 7px; border-radius: 99px; margin-right: 8px; }
+
+.info { display: grid; gap: 20px 40px; grid-template-columns: 1fr; margin: 24px 0 8px; }
+@media (min-width: 900px) { .info { grid-template-columns: 1.1fr 1fr 1fr 1fr; } }
+.info h2 { margin: 0 0 6px; font: 500 28px/1.05 var(--font-display); letter-spacing: -.025em; }
+.info h4 { margin: 0 0 6px; font: 500 11px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gray-ink); }
+.info p { margin: 0; font-size: 15px; color: var(--ink-2); }
+.hint { margin: 14px 0 0; color: var(--gray-ink); font-size: 14px; }
+
+/* ── Stage: identical hero-like content for every option ── */
+.stage { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); container-type: inline-size; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.st-content { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; padding: 5cqw; pointer-events: none; }
+.st-content > * { pointer-events: auto; width: fit-content; }
+.st-kicker { color: var(--gray-ink); margin: 0 0 2cqw; padding: .6cqw 0; }
+.st-name { margin: 0 0 0 -.04em; font: 500 18cqw/.9 var(--font-display); letter-spacing: -.03em; white-space: nowrap; }
+.st-name .L { display: inline-block; will-change: transform; border-radius: .06em; }
+.st-name .sp { display: inline-block; width: .22em; }
+.st-role { margin: 2.2cqw 0 0; font: 400 clamp(16px, 2.6cqw, 28px)/1.15 var(--font-display); letter-spacing: -.015em; }
+.st-projects { display: flex; flex-wrap: wrap; gap: 8px; margin: 2.2cqw 0 0; padding: 0; list-style: none; }
+.st-projects li { padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 99px; font-size: clamp(12px, 1.5cqw, 14px); font-weight: 500; background: rgba(250,250,250,.7); }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+.stage[data-opt="a"], .stage[data-opt="b"], .stage[data-opt="c"] { cursor: none; }
+
+/* A · highlighter */
+.hl-canvas { z-index: 3; mix-blend-mode: multiply; width: 100%; height: 100%; }
+.hl-cursor { position: absolute; z-index: 4; left: 0; top: 0; width: 8px; height: 30px; margin: -15px 0 0 -4px; background: var(--yellow); border: 1.5px solid var(--ink); border-radius: 2px; transform: translate3d(-100px,-100px,0) rotate(24deg); pointer-events: none; opacity: 0; transition: opacity .2s; }
+.hl-cursor.on { opacity: 1; }
+
+/* B · lens */
+.lens-base { z-index: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 18px; }
+.lens-base .col { display: grid; align-content: start; gap: 8px; }
+.lens-base .col i { display: block; height: 5px; border-radius: 3px; background: #E2E2E5; }
+.lens-base .col i.h { height: 13px; background: #CFCFD4; margin-bottom: 6px; }
+.lens-base .col i.img { height: 64px; border-radius: 4px; margin: 6px 0; background: #EAEAEC; }
+.lens-ui { z-index: 1; background: #fff; clip-path: circle(0px at 50% 50%); }
+.lens-ui svg { width: 100%; height: 100%; display: block; }
+.lens-ring { z-index: 3; left: 0; top: 0; border: 1.5px solid var(--ink); border-radius: 50%; transform: translate3d(-200px,-200px,0); box-shadow: 0 0 0 4px rgba(255,214,10,.9); opacity: 0; }
+
+/* C · crop marks */
+.crop { position: absolute; z-index: 4; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity .2s; color: var(--ink); }
+.crop.on { opacity: 1; } .crop.snap { color: var(--ink); }
+.crop i { position: absolute; width: 18px; height: 18px; border: 0 solid currentColor; }
+.crop i:nth-child(1) { left: 0; top: 0; border-width: 2px 0 0 2px; } .crop i:nth-child(2) { right: 0; top: 0; border-width: 2px 2px 0 0; }
+.crop i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 2px 2px; } .crop i:nth-child(4) { right: 0; bottom: 0; border-width: 0 2px 2px 0; }
+.crop.snap::before { content: ""; position: absolute; inset: 0; background: rgba(255,214,10,.28); }
+.crop__cap { position: absolute; left: 0; top: -22px; background: var(--yellow); padding: 3px 7px; border-radius: 99px; font-size: 10px; white-space: nowrap; }
+.shot { position: absolute; z-index: 3; background: rgba(255,214,10,.45); outline: 2px solid var(--ink); pointer-events: none; transition: opacity 1.4s ease .6s; }
+.shot.out { opacity: 0; }
+.shot span { position: absolute; left: -2px; top: -24px; background: var(--ink); color: var(--bg); padding: 3px 7px; border-radius: 99px; font-size: 10px; }
+
+/* D · questions */
+.q-tag { position: absolute; z-index: 5; left: 0; top: 0; padding: 7px 12px; background: var(--yellow); border: 1.5px solid var(--ink); border-radius: 99px; font: 500 12px/1 var(--font-mono); letter-spacing: .04em; color: var(--ink); pointer-events: none; opacity: 0; transform: translate3d(-200px,-200px,0); white-space: nowrap; }
+.q-tag.on { opacity: 1; }
+.q-tag.bump { animation: bump .28s cubic-bezier(.22,1,.36,1); }
+@keyframes bump { from { scale: .8; } to { scale: 1; } }
+
+/* E · type that listens */
+.st-name .L.slug { background: var(--yellow); }
+
+.note { margin: 56px 0 72px; padding: 20px 22px; border-left: 4px solid var(--yellow); background: #fff; max-width: 78ch; }
+.note p { margin: 0 0 .6em; } .note p:last-child { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .q-tag.bump { animation: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <span class="tag mono">Review only — homepage unchanged</span>
+    <h1>Hero interaction review</h1>
+    <p>Five alternatives to the dot-grid, all built around the move from journalism &amp; communication into design. Every stage has the same content (placeholders included), so only the interaction differs. Move, click and drag over the stage. <a href="index.html">← Back to the portfolio</a></p>
+  </header>
+
+  <div class="bar" role="toolbar" aria-label="Review controls">
+    <div class="tabs" id="tabs"></div>
+    <label class="opt"><input type="checkbox" id="q"> + Reporter’s questions (D)</label>
+    <div class="seg" role="group" aria-label="View">
+      <button type="button" data-view="single" aria-pressed="true">One at a time</button>
+      <button type="button" data-view="all" aria-pressed="false">All five</button>
+    </div>
+  </div>
+
+  <main id="view"></main>
+
+  <div class="note">
+    <p><b>Touch devices:</b> there is no hover, so A, C and D respond to taps and drags instead, and E reacts to dragging across the name. <b>Reduced motion:</b> with that OS setting on, easing, fading and tilting are switched off and the interactions become immediate and static.</p>
+    <p><b>Next:</b> tell me which one (or which combination, e.g. A + D) to move into the real hero. I will replace the dot-grid, keep the page's layout, and make sure it works on mobile and with reduced motion.</p>
+  </div>
+</div>
+
+<script>
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+const lerp = (a, b, k) => a + (b - a) * k;
+const pt = (e, st) => { const r = st.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height }; };
+function loop(fn) { // rAF loop that stops itself when fn returns false
+  let id = 0, on = false;
+  const tick = (t) => { if (!on) return; if (fn(t) === false) { on = false; return; } id = requestAnimationFrame(tick); };
+  return { start() { if (!on) { on = true; id = requestAnimationFrame(tick); } }, stop() { on = false; cancelAnimationFrame(id); } };
+}
+
+/* ───────── Options ───────── */
+const OPTIONS = {
+  a: { name: "Highlighter", idea: "The cursor becomes a yellow highlighter. Drag across the name, role and project chips to mark them up; marks fade out after a few seconds.",
+       fit: "It is the editor’s gesture — marking what matters in a draft. The most direct bridge from newsroom to design.", cost: "Light and robust. Marks are decorative, so the page stays readable. Yellow is used exactly as a real highlighter would.", mount: mountA },
+  b: { name: "Lens: article → interface", idea: "The background is a page of newsprint-style columns. A circular lens reveals the same space as a product-interface wireframe.",
+       fit: "It literalizes the transition: content first, then the interface that carries it.", cost: "Most memorable, most work. Needs care on small screens; the lens is large and fast on desktop.", mount: mountB },
+  c: { name: "Crop marks & frame", idea: "A print-style crop frame follows the cursor and snaps onto the name, role or tagline when you hover them. Click to ‘capture’ a numbered figure.",
+       fit: "Photo editing and layout: choosing what to keep and what to cut. It keeps some precision but feels human.", cost: "Moderate. Snapping makes it feel considered; captures are temporary and non-blocking.", mount: mountC },
+  d: { name: "Reporter’s questions", idea: "A small yellow tag follows the cursor and changes its question as you move: Who? What? Where? When? Why? How? Over a project it reads ‘Why this? →’.",
+       fit: "Journalism’s questions are also the first questions of design research. Meaningful with almost no visual noise.", cost: "Lightest option. Works well layered on top of any other (tick the box above).", mount: mountD },
+  e: { name: "Type that listens", idea: "The letters of ‘Keyi He’ lift and tilt as the cursor passes, like movable type; the nearest letter gets a yellow slug behind it.",
+       fit: "Typesetting is shared ground between editors and designers, and typography is already a signature of the site.", cost: "Subtle and cheap. Only reacts around the name, so the rest of the hero stays calm.", mount: mountE },
+};
+
+/* ───────── Stage ───────── */
+function stageHTML() {
+  const name = [..."Keyi He"].map((c) => c === " " ? `<span class="sp" aria-hidden="true"></span>` : `<span class="L" aria-hidden="true">${c}</span>`).join("");
+  return `<div class="st-content">
+    <p class="st-kicker mono" data-crop>Product Design · Interaction Design · Creative Technology</p>
+    <h2 class="st-name" data-crop aria-label="Keyi He">${name}</h2>
+    <p class="st-role" data-crop><span class="ph">[Professional title — to be confirmed]</span></p>
+    <ul class="st-projects"><li data-q>Lotus Food Company</li><li data-q>Human Trace</li><li data-q>DAIVA</li></ul>
+  </div>`;
+}
+function makeStage(opt, withQ) {
+  const st = el("div", "stage", stageHTML());
+  st.dataset.opt = opt;
+  const ctl = new AbortController();
+  const undo = [OPTIONS[opt].mount(st, ctl.signal)];
+  if (withQ && opt !== "d") undo.push(mountD(st, ctl.signal, true));
+  st.destroy = () => { ctl.abort(); undo.forEach((u) => u && u()); };
+  return st;
+}
+
+/* A · Highlighter */
+function mountA(st, signal) {
+  const cv = el("canvas", "layer hl-canvas"), mk = el("i", "hl-cursor"); st.append(cv, mk);
+  const ctx = cv.getContext("2d"); let dpr = 1, marks = [], cur = null, lastT = 0;
+  const FADE = RM ? 900 : 4200;
+  const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); const r = st.getBoundingClientRect(); cv.width = r.width * dpr; cv.height = r.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  const ro = new ResizeObserver(size); ro.observe(st);
+  const L = loop(() => {
+    const now = performance.now(), r = st.getBoundingClientRect();
+    ctx.clearRect(0, 0, r.width, r.height);
+    marks = marks.filter((m) => now - m.t < FADE);
+    for (const m of marks) {
+      const a = 1 - (now - m.t) / FADE;
+      ctx.globalAlpha = Math.min(1, a * 1.4) * .85; ctx.strokeStyle = "#FFD60A"; ctx.lineWidth = 26; ctx.lineCap = "square"; ctx.lineJoin = "bevel";
+      ctx.beginPath(); m.p.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+    }
+    return marks.length ? true : false;
+  });
+  const add = (e, fresh) => {
+    const { x, y } = pt(e, st), now = performance.now();
+    if (fresh || !cur || now - lastT > 220) { cur = { p: [[x, y]], t: now }; marks.push(cur); if (fresh) cur.p.push([x + 1, y]); }
+    else { cur.p.push([x, y]); cur.t = now; }
+    lastT = now; L.start();
+    mk.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(24deg)`; mk.classList.add("on");
+  };
+  st.addEventListener("pointermove", (e) => add(e, false), { signal });
+  st.addEventListener("pointerdown", (e) => add(e, true), { signal });
+  st.addEventListener("pointerleave", () => { mk.classList.remove("on"); cur = null; }, { signal });
+  return () => { L.stop(); ro.disconnect(); cv.remove(); mk.remove(); };
+}
+
+/* B · Lens */
+function mountB(st, signal) {
+  const base = el("div", "layer lens-base"), ui = el("div", "layer lens-ui"), ring = el("i", "layer lens-ring");
+  for (let c = 0; c < 4; c++) {
+    const col = el("div", "col"); col.append(el("i", "h")); col.firstChild.style.width = 55 + Math.random() * 40 + "%";
+    for (let i = 0; i < 26; i++) { const b = el("i"); b.style.width = (i % 9 === 8 ? 45 : 82 + Math.random() * 18) + "%"; col.append(b); if (i === 9 + c) col.append(el("i", "img")); }
+    base.append(col);
+  }
+  ui.innerHTML = `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#111" stroke-width="1" vector-effect="non-scaling-stroke" aria-hidden="true">
+    <rect x="16" y="16" width="768" height="468" rx="14" stroke-opacity=".5"/>
+    <circle cx="40" cy="40" r="5" fill="#FFD60A"/><rect x="560" y="34" width="52" height="12" rx="6" stroke-opacity=".5"/><rect x="624" y="34" width="52" height="12" rx="6" stroke-opacity=".5"/><rect x="688" y="34" width="72" height="12" rx="6" fill="#FFD60A"/>
+    <line x1="16" y1="64" x2="784" y2="64" stroke-opacity=".3"/>
+    <rect x="40" y="88" width="330" height="170" rx="10" stroke-opacity=".6"/>
+    <rect x="58" y="108" width="190" height="14" rx="4" fill="#111" fill-opacity=".85" stroke="none"/><rect x="58" y="132" width="250" height="8" rx="4" stroke-opacity=".4"/><rect x="58" y="148" width="210" height="8" rx="4" stroke-opacity=".4"/>
+    <rect x="58" y="206" width="120" height="34" rx="17" fill="#FFD60A"/><rect x="190" y="206" width="90" height="34" rx="17" stroke-opacity=".6"/>
+    <rect x="392" y="88" width="368" height="170" rx="10" stroke-opacity=".6"/><path d="M392 258 L520 150 L600 210 L690 130 L760 190" stroke-opacity=".5"/><circle cx="690" cy="130" r="6" fill="#FFD60A"/>
+    <rect x="40" y="282" width="234" height="170" rx="10" stroke-opacity=".6"/><rect x="283" y="282" width="234" height="170" rx="10" stroke-opacity=".6"/><rect x="526" y="282" width="234" height="170" rx="10" stroke-opacity=".6"/>
+    <rect x="56" y="298" width="202" height="86" rx="6" stroke-opacity=".35"/><rect x="299" y="298" width="202" height="86" rx="6" stroke-opacity=".35"/><rect x="542" y="298" width="202" height="86" rx="6" stroke-opacity=".35"/>
+    <rect x="56" y="400" width="120" height="10" rx="5" fill="#111" fill-opacity=".8" stroke="none"/><rect x="299" y="400" width="120" height="10" rx="5" fill="#111" fill-opacity=".8" stroke="none"/><rect x="542" y="400" width="120" height="10" rx="5" fill="#111" fill-opacity=".8" stroke="none"/>
+    <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#111" stroke="none" opacity=".75"><text x="58" y="82">padding 16</text><text x="392" y="82">radius 10</text><text x="283" y="272">8-pt grid</text><text x="526" y="272">gap 16</text></g>
+  </svg>`;
+  st.prepend(base, ui); st.append(ring);
+  let tx = 0, ty = 0, x = 0, y = 0, r = 0, tr = 0, seen = false;
+  const R = () => Math.max(90, Math.min(170, st.clientWidth * .16));
+  const L = loop(() => {
+    const k = RM ? 1 : .16; x = lerp(x, tx, k); y = lerp(y, ty, k); r = lerp(r, tr, RM ? 1 : .14);
+    ui.style.clipPath = `circle(${r}px at ${x}px ${y}px)`;
+    ring.style.width = ring.style.height = r * 2 + "px"; ring.style.transform = `translate3d(${x - r}px, ${y - r}px, 0)`; ring.style.opacity = r > 2 ? 1 : 0;
+    return Math.abs(x - tx) + Math.abs(y - ty) + Math.abs(r - tr) > .3;
+  });
+  const move = (e) => { const p = pt(e, st); tx = p.x; ty = p.y; tr = R(); if (!seen) { x = tx; y = ty; seen = true; } L.start(); };
+  st.addEventListener("pointermove", move, { signal }); st.addEventListener("pointerdown", move, { signal });
+  st.addEventListener("pointerleave", () => { tr = 0; seen = false; L.start(); }, { signal });
+  return () => { L.stop(); base.remove(); ui.remove(); ring.remove(); };
+}
+
+/* C · Crop marks */
+function mountC(st, signal) {
+  const f = el("div", "crop", `<i></i><i></i><i></i><i></i><b class="crop__cap mono">FIG. 01</b>`); st.append(f);
+  const cap = $(".crop__cap", f); let n = 0;
+  let c = { x: 0, y: 0, w: 150, h: 100 }, t = { ...c }, seen = false;
+  const L = loop(() => {
+    const k = RM ? 1 : .22; for (const key in c) c[key] = lerp(c[key], t[key], k);
+    f.style.width = c.w + "px"; f.style.height = c.h + "px"; f.style.transform = `translate3d(${c.x}px, ${c.y}px, 0)`;
+    return Object.keys(c).some((key) => Math.abs(c[key] - t[key]) > .4);
+  });
+  const aim = (e) => {
+    const p = pt(e, st), tgt = e.target.closest?.("[data-crop]"), sr = st.getBoundingClientRect();
+    if (tgt) { const r = tgt.getBoundingClientRect(), pad = 10; t = { x: r.left - sr.left - pad, y: r.top - sr.top - pad, w: r.width + pad * 2, h: r.height + pad * 2 }; f.classList.add("snap"); }
+    else { t = { x: p.x - 75, y: p.y - 50, w: 150, h: 100 }; f.classList.remove("snap"); }
+    cap.textContent = "FIG. " + String(n + 1).padStart(2, "0");
+    if (!seen) { c = { ...t }; seen = true; } f.classList.add("on"); L.start();
+  };
+  const shoot = () => {
+    n++; const s = el("div", "shot", `<span class="mono">FIG. ${String(n).padStart(2, "0")}</span>`);
+    Object.assign(s.style, { left: c.x + "px", top: c.y + "px", width: c.w + "px", height: c.h + "px" }); st.append(s);
+    setTimeout(() => s.classList.add("out"), 50); setTimeout(() => s.remove(), RM ? 800 : 2200);
+    cap.textContent = "FIG. " + String(n + 1).padStart(2, "0");
+  };
+  st.addEventListener("pointermove", aim, { signal }); st.addEventListener("pointerdown", (e) => { aim(e); shoot(); }, { signal });
+  st.addEventListener("pointerleave", () => { f.classList.remove("on"); seen = false; }, { signal });
+  return () => { L.stop(); f.remove(); st.querySelectorAll(".shot").forEach((s) => s.remove()); };
+}
+
+/* D · Reporter's questions (also layerable on any stage) */
+function mountD(st, signal, layered = false) {
+  const tag = el("div", "q-tag"); st.append(tag);
+  const Q = ["Who?", "What?", "Where?", "When?", "Why?", "How?"]; let i = 0, dist = 0, lx = null, ly = null, shown = "";
+  const set = (txt) => { if (txt !== shown) { shown = txt; tag.textContent = txt; tag.classList.remove("bump"); void tag.offsetWidth; if (!RM) tag.classList.add("bump"); } };
+  const move = (e) => {
+    const p = pt(e, st);
+    if (lx != null) dist += Math.hypot(p.x - lx, p.y - ly); lx = p.x; ly = p.y;
+    if (dist > 240) { dist = 0; i = (i + 1) % Q.length; }
+    set(e.target.closest?.("[data-q]") ? "Why this? →" : Q[i]);
+    tag.style.transform = `translate3d(${Math.min(p.x + 18, p.w - tag.offsetWidth - 8)}px, ${Math.min(p.y + 20, p.h - 34)}px, 0)`; tag.classList.add("on");
+  };
+  st.addEventListener("pointermove", move, { signal }); st.addEventListener("pointerdown", move, { signal });
+  st.addEventListener("pointerleave", () => { tag.classList.remove("on"); lx = null; }, { signal });
+  return () => tag.remove();
+}
+
+/* E · Type that listens */
+function mountE(st, signal) {
+  const Ls = [...st.querySelectorAll(".st-name .L")];
+  const S = Ls.map(() => ({ y: 0, r: 0, ty: 0, tr: 0 })); let centers = [];
+  const measure = () => { const sr = st.getBoundingClientRect(); centers = Ls.map((l) => { const r = l.getBoundingClientRect(); return { x: r.left - sr.left + r.width / 2, y: r.top - sr.top + r.height / 2, h: r.height }; }); };
+  const L = loop(() => {
+    let moving = false;
+    Ls.forEach((l, i) => { const s = S[i], k = RM ? 1 : .2; s.y = lerp(s.y, s.ty, k); s.r = lerp(s.r, s.tr, k);
+      l.style.transform = `translate3d(0, ${s.y.toFixed(2)}px, 0) rotate(${s.r.toFixed(2)}deg)`;
+      if (Math.abs(s.y - s.ty) + Math.abs(s.r - s.tr) > .05) moving = true; });
+    return moving;
+  });
+  const move = (e) => {
+    measure(); const p = pt(e, st); let best = -1, bd = 1e9;
+    centers.forEach((c, i) => { const dx = p.x - c.x, near = Math.abs(p.y - c.y) < c.h * .9 ? 1 : 0, f = Math.max(0, 1 - Math.abs(dx) / 150) * near;
+      S[i].ty = RM ? 0 : -f * 16; S[i].tr = RM ? 0 : (dx / 150) * f * -9;
+      const d = Math.hypot(dx, p.y - c.y); if (near && d < bd && Math.abs(dx) < 90) { bd = d; best = i; } });
+    Ls.forEach((l, i) => l.classList.toggle("slug", i === best)); L.start();
+  };
+  const reset = () => { S.forEach((s) => { s.ty = 0; s.tr = 0; }); Ls.forEach((l) => l.classList.remove("slug")); L.start(); };
+  st.addEventListener("pointermove", move, { signal }); st.addEventListener("pointerdown", move, { signal }); st.addEventListener("pointerleave", reset, { signal });
+  return () => { L.stop(); Ls.forEach((l) => { l.style.transform = ""; l.classList.remove("slug"); }); };
+}
+
+/* ───────── Page controller ───────── */
+let current = "a", view = "single", stages = [];
+const tabs = $("#tabs"), viewEl = $("#view"), qBox = $("#q");
+tabs.innerHTML = Object.entries(OPTIONS).map(([k, o]) => `<button class="tab" type="button" data-k="${k}" aria-pressed="${k === current}"><b>${k.toUpperCase()}</b>${o.name}</button>`).join("");
+
+function render() {
+  stages.forEach((s) => s.destroy()); stages = [];
+  tabs.hidden = view === "all"; qBox.closest("label").style.display = view === "all" ? "none" : "";
+  tabs.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === current)));
+  viewEl.className = view; viewEl.innerHTML = "";
+  if (view === "single") {
+    const st = makeStage(current, qBox.checked), o = OPTIONS[current]; stages.push(st); viewEl.append(st);
+    viewEl.insertAdjacentHTML("beforeend", `<div class="info"><div><h2>${o.name}</h2><p class="mono" style="color:var(--gray-ink)">Option ${current.toUpperCase()}</p></div>
+      <div><h4>Interaction</h4><p>${o.idea}</p></div><div><h4>Why it fits you</h4><p>${o.fit}</p></div><div><h4>Trade-offs</h4><p>${o.cost}</p></div></div>
+      <p class="hint">Tip: use the keyboard shortcuts 1–5 to switch options.</p>`);
+  } else {
+    const wrap = el("div", "all");
+    for (const k of Object.keys(OPTIONS)) { const cell = el("div", "cell", `<h3><b>${k.toUpperCase()}</b>${OPTIONS[k].name}</h3>`), st = makeStage(k, false); stages.push(st); cell.append(st); wrap.append(cell); }
+    viewEl.append(wrap);
+  }
+}
+tabs.addEventListener("click", (e) => { const b = e.target.closest(".tab"); if (b) { current = b.dataset.k; render(); } });
+qBox.addEventListener("change", render);
+document.querySelector(".seg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; view = b.dataset.view; document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); render(); });
+addEventListener("keydown", (e) => { const k = "abcde"[+e.key - 1]; if (k && view === "single" && !e.metaKey && !e.ctrlKey) { current = k; render(); } });
+render();
+</script>
+</body>
+</html>
