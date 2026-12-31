@@ -31,7 +31,7 @@ export const projects = [
     description: null, // [Project description — to be provided]
     date: null,        // [Project date — to be provided]
     tone: "light",     // visual tone of the placeholder preview: light | dark | yellow
-    sound: "bell",     // sonic identity when scrolled into view: bell | glide | pulse
+    sound: "knock",    // sonic identity when scrolled into view: knock | drop | twin
     pattern: "rings",  // placeholder artwork: rings | trace | grid
     preview: null,     // media slot for the home preview
     hero: null,        // media slot for the case study header
@@ -44,7 +44,7 @@ export const projects = [
     description: null,
     date: null,
     tone: "dark",
-    sound: "glide",
+    sound: "drop",
     pattern: "trace",
     preview: null,
     hero: null,
@@ -57,7 +57,7 @@ export const projects = [
     description: null,
     date: null,
     tone: "yellow",
-    sound: "pulse",
+    sound: "twin",
     pattern: "grid",
     preview: null,
     hero: null,

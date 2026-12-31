@@ -86,6 +86,11 @@ function tone({ type = "sine", f, to, t = 0, a = 0.004, d = 0.12, g = 0.04, send
   o.start(t0); o.stop(t0 + a + d + 0.05); done(o);
 }
 
+/** Muted tap: short sine that falls in pitch through a low-pass, almost no tail. */
+function tap(f, t = 0, g = 0.05) {
+  tone({ f, to: f * 0.62, t, a: 0.002, d: 0.085, g, lp: 1400, send: 0.06 });
+}
+
 /** Filtered noise: a tick (short) or a sweep (f → to). */
 function noise({ t = 0, d = 0.015, g = 0.04, f = 3500, to, q = 1.2, send = 0.1 }) {
   const t0 = ctx.currentTime + 0.004 + t;
@@ -116,33 +121,26 @@ const lib = {
   off:       { gap: 0,   prio: 3, run: () => { tone({ f: N.G5, d: 0.12, g: 0.035, send: 0.3 }); tone({ f: N.C5, d: 0.2, g: 0.03, t: 0.07, send: 0.4 }); } },
 
   // Generic section change (About, Research, case study…): steps up the pentatonic scale.
-  section: { gap: 380, prio: 2, run: ({ index = 0, dir = 1 }) => {
+  section: { gap: 600, prio: 2, run: ({ index = 0, dir = 1 }) => {
     const f = PENTA[(((dir < 0 ? index - 1 : index) % 5) + 5) % 5] * (dir < 0 ? 0.5 : 1); // scrolling back = lower step
-    tone({ f, d: 0.26, g: 0.034, send: 0.45 }); tone({ f: f * 1.5, d: 0.2, g: 0.012, t: 0.03, send: 0.5 });
+    tone({ f, d: 0.28, g: 0.022, send: 0.3 });
   } },
 
   // Project identities — each project selects one via data-sound.
-  // Same key, same level and length, different timbre & gesture.
-  bell: { gap: 380, prio: 2, run: ({ dir = 1 }) => {          // soft struck bell: C5 + G5
-    const [a, b] = dir < 0 ? [N.G5, N.C5] : [N.C5, N.G5];
-    [[a, 0], [b, 0.09]].forEach(([f, t]) => {
-      tone({ f, d: 0.55, g: 0.034, t, send: 0.55 });
-      tone({ f: f * 2.76, d: 0.22, g: 0.007, t, send: 0.55 });       // inharmonic partial = glassy bell
-    });
-    noise({ d: 0.22, g: 0.012, f: dir < 0 ? 1800 : 700, to: dir < 0 ? 700 : 1800, q: 0.8, send: 0.3 });
+  // A different family from the UI chimes: soft, muted "taps" (a damped sine
+  // that drops in pitch, like a fingertip on a wooden block). No noise, no
+  // reverb tail, no shimmer. Projects differ by pitch and rhythm only.
+  knock: { gap: 600, prio: 2, run: ({ dir = 1 }) => {          // Lotus Food Company: one low tap
+    const f = dir < 0 ? 247 : 294;                              // B3 / D4
+    tap(f, 0, 0.05);
   } },
-  glide: { gap: 380, prio: 2, run: ({ dir = 1 }) => {         // warm glissando: A4 ↔ E5
-    const [a, b] = dir < 0 ? [N.E5, N.A4] : [N.A4, N.E5];
-    tone({ type: "triangle", f: a, to: b, a: 0.02, d: 0.34, g: 0.05, lp: 1800, send: 0.5 });
-    tone({ f: b * 2, d: 0.3, g: 0.01, t: 0.16, send: 0.6 });
-    noise({ d: 0.3, g: 0.014, f: dir < 0 ? 2000 : 600, to: dir < 0 ? 600 : 2000, q: 0.7, send: 0.3 });
+  drop: { gap: 600, prio: 2, run: ({ dir = 1 }) => {           // Human Trace: tap, softer echo-tap a step lower
+    const [a, b] = dir < 0 ? [262, 330] : [330, 262];           // E4→C4 (down) / C4→E4 (when scrolling back up)
+    tap(a, 0, 0.05); tap(b, 0.11, 0.028);
   } },
-  pulse: { gap: 380, prio: 2, run: ({ dir = 1 }) => {         // digital double-blip: E5 · B5
-    const [a, b] = dir < 0 ? [N.B5, N.E5] : [N.E5, N.B5];
-    tone({ f: a, d: 0.09, g: 0.035, send: 0.35 });
-    tone({ f: b, d: 0.12, g: 0.032, t: 0.075, send: 0.45 });
-    tone({ f: N.E6, d: 0.2, g: 0.008, t: 0.075, send: 0.7 });          // faint shimmer
-    noise({ d: 0.01, g: 0.03, f: 5200, send: 0.1 });
+  twin: { gap: 600, prio: 2, run: ({ dir = 1 }) => {           // DAIVA: two quick light taps, higher
+    const f = dir < 0 ? 392 : 440;                              // G4 / A4
+    tap(f, 0, 0.04); tap(f, 0.07, 0.03);
   } },
 };
 
@@ -178,17 +176,18 @@ function onIndexChange(e) {
   const { id, index } = e.detail;
   const dir = index >= secIdx ? 1 : -1;
   secIdx = index;
+  if (index < 0) { clearTimeout(secTimer); return; }   // back above the first section (e.g. the hero): stay silent
   if (now() < secSuppress) return;
   clearTimeout(secTimer);
   // Debounce: during a fast scroll only the section we settle on makes a sound.
   secTimer = setTimeout(() => {
-    if (now() - secLast < 380) return;
+    if (now() - secLast < 600) return;
     secLast = now();
     const el = id && document.getElementById(id);
     const profile = el?.dataset.sound;
     if (profile && lib[profile]) play(profile, { dir });
     else play("section", { index: Math.max(0, index), dir });
-  }, 170);
+  }, 220);
 }
 
 function onHover(e) {
