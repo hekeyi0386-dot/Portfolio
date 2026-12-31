@@ -20,7 +20,7 @@ const PENTA = [N.C5, N.D5, N.E5, N.G5, N.A5];
 
 let ctx = null, master = null, verb = null, noiseBuf = null;
 let enabled = false, unlocked = false, voices = 0;
-let lastAny = 0, lastHoverEl = null, lastMove = 0;
+let lastRoute = -1e9, lastAny = 0, lastHoverEl = null, lastMove = 0;
 const last = {};            // per-sound cooldown timestamps
 const listeners = new Set();
 
@@ -101,6 +101,20 @@ function noise({ t = 0, d = 0.015, g = 0.04, f = 3500, to, q = 1.2, send = 0.1 }
   s.start(t0, Math.random() * 0.5); s.stop(t0 + d + 0.05); done(s);
 }
 
+// Multi-note motifs for the page links (Research … Contact). Short, all in the
+// same pentatonic palette; each has its own contour so pages are recognisable.
+const MOTIFS = {
+  research:   [N.C5, N.D5, N.G5],            // do re sol — rising, curious
+  playground: [N.E5, N.G5, N.E5, N.A5],      // bouncy
+  about:      [N.C5, N.E5, N.G5],            // open triad — warm
+  resume:     [N.D5, N.A5, N.G5],            // steady, settles
+  contact:    [N.A5, N.G5, N.E5, N.C5],      // falling — reaching out
+};
+const motifSound = (notes) => ({ gap: 400, prio: 2, run: () => notes.forEach((f, i) => {
+  tone({ f, d: 0.24, g: 0.03, t: i * 0.075, send: 0.45 });
+  if (i === notes.length - 1) tone({ f: f * 1.5, d: 0.3, g: 0.01, t: i * 0.075 + 0.02, send: 0.55 });   // soft fifth on the last note
+}) });
+
 // ── Sound library ──────────────────────────────────────────────
 // Each entry: { gap: min ms between plays, prio: 0 low … 2 high, run(arg) }
 const lib = {
@@ -116,6 +130,8 @@ const lib = {
   off:       { gap: 0,   prio: 3, run: () => { tone({ f: N.G5, d: 0.12, g: 0.035, send: 0.3 }); tone({ f: N.C5, d: 0.2, g: 0.03, t: 0.07, send: 0.4 }); } },
 
   // Generic section change (About, Research, case study…): steps up the pentatonic scale.
+  ...Object.fromEntries(Object.entries(MOTIFS).map(([k, n]) => ["route:" + k, motifSound(n)])),
+
   // Section change (all pages, incl. Work projects): steps up the C-major pentatonic scale —
   // 1st section = do (C5), 2nd = re (D5), 3rd = mi (E5), then sol, la. Scrolling back steps lower.
   section: { gap: 380, prio: 2, run: ({ index = 0, dir = 1 }) => {
@@ -135,6 +151,7 @@ function play(name, arg = {}) {
   if (s.prio < 2 && t - lastAny < 45) return;                // rate-limit tiny sounds
   if (voices > (s.prio >= 2 ? 14 : 6)) return;               // voice cap; low-priority dropped first
   last[name] = lastAny = t;
+  if (name.startsWith("route:")) lastRoute = t;
   try { s.run(arg); } catch { /* never let audio break the UI */ }
 }
 
@@ -188,6 +205,8 @@ function onClick(e) {
   if (el.closest(".sound-toggle, .header__menu")) return;              // these have their own sounds
   const href = el.getAttribute("href");
   if (href === "#/" || href === "#/work") return;                      // "home" is played by the router
+  const route = el.dataset.route;
+  if (route && MOTIFS[route] && el.matches(".nav-link, .menu__link")) { play("route:" + route); return; }   // page links get their own motif
   const isNav = el.matches(".nav-link, .menu__link, .index__link, .menu__index-list a, [data-jump]");
   play(isNav ? "nav" : "click");
 }
@@ -195,6 +214,8 @@ function onClick(e) {
 export const sound = {
   get enabled() { return enabled; },
   play,
+  /** True if a page-link motif played in the last `ms` ms (used to skip the generic page-change sound). */
+  recentRoute(ms = 900) { return now() - lastRoute < ms; },
   toggle() { return setEnabled(!enabled); },
   onChange(fn) { listeners.add(fn); fn(enabled); return () => listeners.delete(fn); },
   /** Call when a new page mounts: resets section tracking and mutes the initial index event. */

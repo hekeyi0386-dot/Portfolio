@@ -49,7 +49,8 @@ async function render() {
   const first = current === null;
   current = r.key;
 
-  if (!first) sound.play(r.name === "home" ? "home" : "pageOut"); // returning to Work has its own sound
+  const motif = r.name === "page" && sound.recentRoute(); // page links already played their own motif
+  if (!first && !motif) sound.play(r.name === "home" ? "home" : "pageOut"); // returning to Work has its own sound
   if (!first && !reduce()) { wipe.className = "wipe is-in"; await sleep(420); }
   cleanup();
   header.close();
@@ -62,7 +63,7 @@ async function render() {
   cleanup = view.mount(app) || (() => {});
   updateProgress();
   document.documentElement.classList.add("is-ready");
-  if (!first && r.name !== "home") sound.play("pageIn");
+  if (!first && r.name !== "home" && !motif) sound.play("pageIn");
   if (!first && !reduce()) { wipe.className = "wipe is-out"; await sleep(520); wipe.className = "wipe"; }
   if (!first) { (app.querySelector("h1") || app).setAttribute("tabindex", "-1"); app.querySelector("h1")?.focus({ preventScroll: true }); }
 }
