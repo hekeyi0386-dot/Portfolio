@@ -50,8 +50,9 @@ export function initHeader() {
         on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
       });
     },
-    setIndex(items) { // [{id,label}] or null
+    setIndex(items, title = "On this page") { // [{id,label}] or null
       const wrap = menu.querySelector(".menu__index");
+      menu.querySelector(".menu__index-title").textContent = title;
       wrap.hidden = !items?.length;
       menu.querySelector(".menu__index-list").innerHTML = (items || [])
         .map((it, i) => `<li><a href="#${esc(it.id)}" data-jump="${esc(it.id)}"><span>${String(i + 1).padStart(2, "0")}</span>${esc(it.label)}</a></li>`).join("");

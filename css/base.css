@@ -50,7 +50,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   font: 600 12px/1 var(--font-sans); letter-spacing: 0.02em; color: var(--ink); background: transparent;
   transition: width 0.35s var(--ease), height 0.35s var(--ease), background 0.2s, border-color 0.2s;
 }
-.cursor.is-link .cursor__label { width: 40px; height: 40px; background: rgba(255, 214, 10, 0.85); border-color: transparent; }
+.cursor.is-link .cursor__label { width: 40px; height: 40px; background: var(--yellow); border-color: transparent; mix-blend-mode: multiply; } /* multiply keeps the label under the cursor legible */
 .cursor.is-word .cursor__label { width: 84px; height: 84px; background: var(--yellow); border-color: transparent; }
 .cursor.is-down .cursor__label { width: 8px; height: 8px; background: var(--ink); }
 .cursor.is-down.is-link .cursor__label, .cursor.is-down.is-word .cursor__label { width: 34px; height: 34px; background: var(--yellow); }

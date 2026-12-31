@@ -1,30 +1,56 @@
-import { esc, ph } from "../util.js";
+import { esc, pad, field, media, splitChars, ph } from "../util.js";
+import { site } from "../data/site.js";
+import { pages } from "../data/pages.js";
+import { indexNav } from "../components/indexNav.js";
 import { reveal } from "../components/reveal.js";
-import { splitChars } from "../util.js";
 
-// Stub pages for sections not designed yet. They keep the architecture
-// (routes, nav state, transitions) real while content is pending.
-const PAGES = {
-  research: { title: "Research", lede: "Academic research, independent studies, design exploration and emerging technology.", slots: ["Research entry", "Independent study", "Design exploration"] },
-  playground: { title: "Playground", lede: "Personal projects, creative coding, photography and interactive experiments.", slots: ["My Garden", "My Design Mind"], named: true },
-  about: { title: "About", lede: "Background, interests, education, design philosophy and creative journey.", slots: ["Story", "Education", "Design philosophy"] },
-  resume: { title: "Résumé", lede: "A downloadable PDF will live here.", slots: ["Résumé PDF"] },
-  contact: { title: "Contact", lede: "Ways to reach me.", slots: ["Email address", "LinkedIn URL", "Other professional link"] },
-};
+export const hasPage = (r) => r in pages;
 
-export const hasPage = (r) => r in PAGES;
+function slotHtml(s) {
+  if (s.type === "media") return `<div data-reveal>${media(s.media, { label: s.label, ratio: s.ratio })}</div>`;
+  if (s.type === "resume") {
+    return site.resumePdf
+      ? `<div class="block" data-reveal><h3 class="block__label">Résumé</h3><div class="prose"><a class="btn btn--solid" href="${esc(site.resumePdf)}" download>Download PDF <span class="btn__arrow" aria-hidden="true">↓</span></a></div></div>`
+      : `<div data-reveal>${media(null, { label: "Résumé PDF", ratio: "8.5 / 11", cls: "media--doc" })}</div>`;
+  }
+  return `<div class="block" data-reveal><h3 class="block__label">${esc(s.label)}</h3><div class="prose">${field(s.value, s.label, s.verb)}</div></div>`;
+}
 
 export function pageView(route) {
-  const pg = PAGES[route];
+  const pg = pages[route];
+  const withIndex = pg.sidebar !== false && pg.sections.length > 1;
+  const items = pg.sections.map((s) => ({ id: s.id, label: s.label }));
+  const idx = withIndex ? indexNav(items, { title: pg.sidebarTitle || pg.title }) : null;
+
+  const sections = pg.sections.map((s, n) => `
+    <section class="cs" id="${esc(s.id)}" aria-labelledby="${esc(s.id)}-t">
+      <header class="cs__head" data-reveal>
+        ${withIndex ? `<span class="cs__num mono">${pad(n + 1)}</span>` : ""}
+        <h2 class="cs__title" id="${esc(s.id)}-t">${esc(s.heading || s.label)}</h2>
+      </header>
+      <div class="cs__body">${s.slots.map(slotHtml).join("")}</div>
+    </section>`).join("");
+
   const html = `
-  <section class="page">
-    <p class="eyebrow" data-reveal>${esc(pg.title)}</p>
-    <h1 class="page__title split" aria-label="${esc(pg.title)}">${splitChars(pg.title)}</h1>
-    <p class="page__lede" data-reveal>${esc(pg.lede)}</p>
-    <ul class="page__slots" data-reveal>
-      ${pg.slots.map((s) => `<li>${pg.named ? `<strong>${esc(s)}</strong> ` : ""}${pg.named ? ph("Project details") : ph(s)}</li>`).join("")}
-    </ul>
-    <p class="page__note mono">Page template — next in the build.</p>
-  </section>`;
-  return { html, indexItems: null, title: pg.title, mount: (root) => reveal(root) };
+  <div class="shell">
+    <aside class="shell__index">${idx ? idx.html : ""}</aside>
+    <div class="shell__main page">
+      <header class="page__head">
+        <p class="eyebrow" data-reveal>${esc(pg.title)}</p>
+        <h1 class="page__title split" aria-label="${esc(pg.title)}">${splitChars(pg.title)}</h1>
+        ${pg.lede ? `<p class="page__lede" data-reveal>${esc(pg.lede)}</p>` : ""}
+      </header>
+      ${sections}
+    </div>
+  </div>`;
+
+  return {
+    html, title: pg.title,
+    indexItems: withIndex ? items : null, indexTitle: pg.sidebarTitle || pg.title,
+    mount(root) {
+      idx?.mount(root.querySelector(".index"));
+      const stop = reveal(root);
+      return () => { idx?.destroy(); stop(); };
+    },
+  };
 }

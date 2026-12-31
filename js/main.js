@@ -23,30 +23,26 @@ document.getElementById("menu").addEventListener("click", (e) => {
 let cleanup = () => {};
 let current = null;
 const reduce = prefersReducedMotion;
+const toTop = () => scrollTo({ top: 0, behavior: reduce() ? "auto" : "smooth" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function parse() {
   const [, a = "", b] = location.hash.replace(/^#/, "").split("/");
   if (a === "project" && b) return { key: `project/${b}`, name: "project", slug: b };
-  if (a === "" ) return { key: "home", name: "home" };
-  if (a === "work") return { key: "home", name: "home", scrollTo: "work" };
   if (hasPage(a)) return { key: a, name: "page", route: a };
-  return { key: "home", name: "home" };
+  return { key: "home", name: "home" }; // "", "work" and unknown routes → Work landing (hero)
 }
 
 function build(r) {
   if (r.name === "project") return projectView(r.slug);
   if (r.name === "page") return pageView(r.route);
-  return homeView({ scrollTo: r.scrollTo });
+  return homeView();
 }
 
 async function render() {
   const r = parse();
-  // Same view, different anchor (Work ↔ Home): just scroll.
-  if (current === r.key && r.name === "home") {
-    document.getElementById(r.scrollTo || "intro")?.scrollIntoView({ behavior: reduce() ? "auto" : "smooth" });
-    return;
-  }
+  // Already on Work: brand / Work return to the hero instead of re-rendering.
+  if (current === r.key && r.name === "home") { toTop(); return; }
   const view = build(r) || build({ name: "home" });
   const first = current === null;
   current = r.key;
@@ -58,7 +54,7 @@ async function render() {
   scrollTo(0, 0);
   document.title = view.title ? `${view.title} — ${site.name}` : `${site.name} — Portfolio`;
   header.setActive(r.name === "project" || r.name === "home" ? "work" : r.route);
-  header.setIndex(view.indexItems);
+  header.setIndex(view.indexItems, view.indexTitle);
   cleanup = view.mount(app) || (() => {});
   updateProgress();
   document.documentElement.classList.add("is-ready");
@@ -66,5 +62,10 @@ async function render() {
   if (!first) { (app.querySelector("h1") || app).setAttribute("tabindex", "-1"); app.querySelector("h1")?.focus({ preventScroll: true }); }
 }
 
+// Clicking the brand / Work while already at that hash fires no hashchange.
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href="#/"], a[href="#/work"]');
+  if (a && current === "home") { e.preventDefault(); header.close(); toTop(); }
+});
 addEventListener("hashchange", render);
 render();

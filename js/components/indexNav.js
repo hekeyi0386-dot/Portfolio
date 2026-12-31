@@ -25,12 +25,12 @@ export function indexNav(items, { title = "Index" } = {}) {
     const update = () => {
       ticking = false;
       const mid = innerHeight * 0.4;
-      let idx = 0;
+      let idx = -1;
       targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= mid) idx = i; });
       if (idx !== active) {
         active = idx;
         links.forEach((l, i) => { l.classList.toggle("is-active", i === idx); i === idx ? l.setAttribute("aria-current", "true") : l.removeAttribute("aria-current"); });
-        window.dispatchEvent(new CustomEvent("index:change", { detail: { id: items[idx].id, index: idx } }));
+        window.dispatchEvent(new CustomEvent("index:change", { detail: { id: items[idx]?.id ?? null, index: idx } }));
       }
       const first = targets[0], last = targets[targets.length - 1];
       if (first && last) {

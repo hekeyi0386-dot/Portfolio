@@ -7,11 +7,9 @@ import { indexNav } from "../components/indexNav.js";
 import { reveal } from "../components/reveal.js";
 import { initParallax } from "../components/parallax.js";
 
-export const homeIndexItems = () => [
-  { id: "intro", label: "Introduction" },
-  ...projects.map((p) => ({ id: p.slug, label: p.title })),
-  { id: "contact", label: "Contact" },
-];
+// Contextual sidebar for Work: projects only (no Introduction, no Contact).
+export const homeIndexItems = () => projects.map((p) => ({ id: p.slug, label: p.title }));
+export const HOME_INDEX_TITLE = "Selected Work";
 
 function projectSection(p, i) {
   const previewInner = p.preview
@@ -36,8 +34,8 @@ function projectSection(p, i) {
   </section>`;
 }
 
-export function homeView({ scrollTo } = {}) {
-  const idx = indexNav(homeIndexItems(), { title: "Index" });
+export function homeView() {
+  const idx = indexNav(homeIndexItems(), { title: HOME_INDEX_TITLE });
   const html = `
   <div class="shell">
     <aside class="shell__index">${idx.html}</aside>
@@ -80,7 +78,7 @@ export function homeView({ scrollTo } = {}) {
 
   return {
     html,
-    indexItems: homeIndexItems(),
+    indexItems: homeIndexItems(), indexTitle: HOME_INDEX_TITLE,
     mount(root) {
       idx.mount(root.querySelector(".index"));
       const stopField = heroField(root.querySelector(".hero__field"), root.querySelector(".hero__readout"));
@@ -90,7 +88,6 @@ export function homeView({ scrollTo } = {}) {
         e.preventDefault();
         document.getElementById("work").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       });
-      if (scrollTo) requestAnimationFrame(() => document.getElementById(scrollTo)?.scrollIntoView());
       return () => { idx.destroy(); stopField(); stopReveal(); stopParallax(); };
     },
   };

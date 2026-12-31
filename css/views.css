@@ -106,12 +106,10 @@ main { padding-top: 0; }
   .media-row--2, .media-row--3 { grid-template-columns: 1fr; }
 }
 
-/* ── Stub pages ── */
-.page { padding: calc(var(--header-h) + clamp(48px, 12vh, 140px)) var(--gutter) 120px; max-width: 1100px; margin: 0 auto; min-height: 90svh; }
-.page .eyebrow { margin-bottom: 20px; }
-.page__title { font-size: clamp(56px, 12vw, 180px); line-height: 0.9; letter-spacing: -0.06em; font-weight: 600; }
+/* ── Secondary pages (Research / Playground / About / Résumé / Contact) ── */
+.page { padding-bottom: 120px; }
+.page__head { padding: calc(var(--header-h) + clamp(48px, 12vh, 140px)) 0 clamp(8px, 3vh, 32px); }
+.page__head .eyebrow { margin-bottom: 20px; }
+.page__title { font-size: clamp(56px, 12vw, 180px); line-height: 0.9; letter-spacing: -0.06em; font-weight: 600; margin-left: -0.04em; }
 .page__lede { margin-top: 28px; max-width: 46ch; font-size: clamp(18px, 1.8vw, 24px); color: var(--ink-2); }
-.page__slots { margin-top: 48px; display: grid; }
-.page__slots li { padding: 18px 0; border-top: 1px solid var(--line); }
-.page__note { margin-top: 48px; color: var(--gray-ink); }
-@media (max-width: 700px) { .hero__name { font-size: 25vw; } }
+.media--doc { max-width: 520px; }

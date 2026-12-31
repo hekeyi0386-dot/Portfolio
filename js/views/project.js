@@ -93,7 +93,7 @@ export function projectView(slug) {
   </div>`;
 
   return {
-    html, indexItems: items, title: p.title,
+    html, indexItems: items, indexTitle: "Case study", title: p.title,
     mount(root) {
       idx.mount(root.querySelector(".index"));
       const stop = reveal(root);
