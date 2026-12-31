@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Typography review — Keyi He</title>
+<!-- Review page only. NOT applied to the portfolio's font system. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=DM+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600&f[]=satoshi@400,500,700&display=swap">
+<style>
+:root { --bg:#FAFAFA; --ink:#111; --yellow:#FFD60A; --gray:#6E6E73; --line:rgba(17,17,17,.12); }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+a { color:inherit; text-decoration-color:var(--yellow); text-decoration-thickness:2px; text-underline-offset:3px; }
+a:hover { background:var(--yellow); }
+.wrap { max-width:1680px; margin:0 auto; padding:0 clamp(20px,4vw,56px); }
+.review-head { padding:56px 0 32px; border-bottom:1px solid var(--line); }
+.review-head h1 { margin:0 0 12px; font-size:clamp(28px,3.4vw,44px); letter-spacing:-.035em; line-height:1.05; font-weight:600; }
+.review-head p { margin:0; max-width:70ch; color:#444; }
+.tag { display:inline-block; font:12px/1 ui-monospace, Menlo, monospace; letter-spacing:.06em; text-transform:uppercase; background:var(--yellow); padding:5px 8px; border-radius:99px; margin-bottom:16px; }
+h2.sec { margin:64px 0 8px; font-size:clamp(22px,2.4vw,30px); letter-spacing:-.03em; font-weight:600; }
+.sec-note { margin:0 0 28px; max-width:75ch; color:#444; }
+
+/* ── Specimens: one template, three font sets ── */
+.grid { display:grid; gap:24px; grid-template-columns:1fr; }
+@media (min-width:1100px) { .grid { grid-template-columns:repeat(3, 1fr); } }
+.combo { border:1px solid var(--line); border-radius:14px; background:#fff; overflow:hidden; display:flex; flex-direction:column; }
+.combo__label { display:flex; flex-direction:column; gap:4px; padding:14px 20px; border-bottom:1px solid var(--line); font:500 13px/1.3 ui-monospace, Menlo, monospace; }
+.combo__label b { background:var(--yellow); padding:2px 8px; border-radius:99px; font-weight:500; }
+.combo__label span:last-child { color:var(--gray); font-size:12px; }
+.spec { container-type:inline-size; padding:20px; background:var(--bg); flex:1; }
+
+/* Font roles. Each combo only sets variables; layout is shared. */
+.c-a { --display:"Clash Display", "Helvetica Neue", sans-serif; --body:"Satoshi", "Helvetica Neue", sans-serif; --mono:"IBM Plex Mono", ui-monospace, monospace;
+       --d-w:500; --d-track:-.03em; --d-lh:.92; --h-track:-.025em; --h-lh:1.04; --b-w:400; --b-track:0em; --b-lh:1.6; --n-w:500; --n-track:0em; --m-track:.04em; --m-w:400; }
+.c-b { --display:"Bricolage Grotesque", "Helvetica Neue", sans-serif; --body:"Manrope", "Helvetica Neue", sans-serif; --mono:"DM Mono", ui-monospace, monospace;
+       --d-w:600; --d-track:-.045em; --d-lh:.9; --h-track:-.035em; --h-lh:1.02; --b-w:400; --b-track:0em; --b-lh:1.65; --n-w:500; --n-track:0em; --m-track:.03em; --m-w:400; }
+.c-c { --display:"Space Grotesk", "Helvetica Neue", sans-serif; --body:"Inter", "Helvetica Neue", sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+       --d-w:500; --d-track:-.055em; --d-lh:.9; --h-track:-.04em; --h-lh:1.04; --b-w:400; --b-track:-.006em; --b-lh:1.6; --n-w:500; --n-track:-.005em; --m-track:.02em; --m-w:400; }
+
+.s-nav { display:flex; gap:3cqw; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:1px solid var(--line); font:var(--n-w) 3.3cqw/1 var(--body); letter-spacing:var(--n-track); }
+.s-brand { white-space:nowrap; font-family:var(--display); font-weight:var(--d-w); letter-spacing:-.02em; font-size:4cqw; display:flex; align-items:center; gap:2cqw; }
+.s-brand i { width:2.4cqw; height:2.4cqw; border-radius:50%; background:var(--yellow); box-shadow:0 0 0 1px var(--ink); }
+.s-links { display:flex; gap:2.4cqw; color:var(--gray); white-space:nowrap; font-size:3cqw; }
+.s-links .on { color:var(--ink); box-shadow:0 .9cqw 0 -.05cqw var(--bg), 0 1.1cqw 0 0 var(--yellow); }
+.mono { font-family:var(--mono); font-weight:var(--m-w); letter-spacing:var(--m-track); font-size:2.7cqw; text-transform:uppercase; color:var(--gray); }
+.s-row { display:flex; justify-content:space-between; gap:3cqw; margin:6cqw 0 3cqw; font-size:2.6cqw; } .s-row span:last-child { white-space:nowrap; }
+.s-name { white-space:nowrap; font:var(--d-w) 25cqw/var(--d-lh) var(--display); letter-spacing:var(--d-track); margin:0 0 0 -.04em; }
+.s-headline { font:var(--d-w) 9.2cqw/var(--h-lh) var(--display); letter-spacing:var(--h-track); margin:5cqw 0 0; max-width:12em; }
+.s-proj { margin-top:9cqw; padding-top:3cqw; border-top:1px solid var(--line); }
+.s-proj h3 { white-space:nowrap; font:var(--d-w) 14cqw/var(--d-lh) var(--display); letter-spacing:var(--d-track); margin:2cqw 0 4cqw -.03em; }
+.s-meta { display:flex; gap:6cqw; } .s-meta div > span { display:block; margin-bottom:1cqw; }
+.s-meta b { font:var(--b-w) 3.6cqw/1.3 var(--body); letter-spacing:var(--b-track); }
+.s-body { margin:6cqw 0 0; font:var(--b-w) 4.1cqw/var(--b-lh) var(--body); letter-spacing:var(--b-track); color:rgba(17,17,17,.78); max-width:34em; }
+.ph { background:linear-gradient(transparent 62%, rgba(255,214,10,.55) 0); }
+.s-btn { display:inline-block; margin-top:6cqw; padding:2.6cqw 5cqw; border-radius:99px; background:var(--ink); color:var(--bg); font:var(--n-w) 3.5cqw/1 var(--body); letter-spacing:var(--n-track); }
+.combo__specs { border-top:1px solid var(--line); padding:14px 20px 18px; font:12px/1.7 ui-monospace, Menlo, monospace; color:#444; background:#fff; }
+.combo__specs b { color:var(--ink); font-weight:500; }
+
+/* ── Tables ── */
+.tbl-wrap { overflow-x:auto; border-top:1px solid var(--line); }
+table { border-collapse:collapse; width:100%; min-width:820px; font-size:14px; }
+th, td { text-align:left; padding:12px 14px 12px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font:500 11px/1.2 ui-monospace, Menlo, monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--gray); }
+td:first-child { font-weight:600; white-space:nowrap; }
+.lic { font:12px/1.4 ui-monospace, Menlo, monospace; background:rgba(255,214,10,.4); padding:2px 6px; border-radius:6px; white-space:nowrap; }
+.callout { margin:28px 0 0; padding:20px 22px; border-left:4px solid var(--yellow); background:#fff; max-width:80ch; }
+.callout p { margin:0 0 .6em; } .callout p:last-child { margin:0; }
+footer { margin:80px 0 56px; color:var(--gray); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="review-head">
+    <span class="tag">Review only — not applied to the site</span>
+    <h1>Typography review</h1>
+    <p>Three font systems rendered from one identical template, so only the typefaces differ. Everything below is sample content for judging type — project details stay placeholders. <a href="index.html">← Back to the portfolio</a></p>
+  </header>
+
+  <h2 class="sec">1 · Three combinations, same layout</h2>
+  <p class="sec-note">Each column uses three roles: <b>display</b> (name, headlines, project titles), <b>body / navigation</b>, and <b>technical</b> (numbers, coordinates, metadata). Sizes scale with the card width, so proportions are identical across columns. Resize the window to check how each holds up.</p>
+
+  <div class="grid" id="grid"></div>
+
+  <template id="tpl">
+    <article class="combo">
+      <div class="combo__label"><span><b data-k="id"></b> <span data-k="name"></span></span><span data-k="fonts"></span></div>
+      <div class="spec">
+        <nav class="s-nav" aria-label="Sample navigation">
+          <span class="s-brand"><i></i>Keyi He</span>
+          <span class="s-links"><span class="on">Work</span><span>Research</span><span>Playground</span><span>About</span><span>Résumé</span><span>Contact</span></span>
+        </nav>
+        <div class="s-row mono"><span>Product · Interaction · Creative Technology</span><span>x 0808 &nbsp;y 0450</span></div>
+        <h2 class="s-name">Keyi He</h2>
+        <p class="s-headline">Product, interaction &amp; creative technology</p>
+        <section class="s-proj">
+          <div class="mono">02 / 03</div>
+          <h3>Human Trace</h3>
+          <div class="s-meta">
+            <div><span class="mono">Category</span><b class="ph">[Project category — to be provided]</b></div>
+            <div><span class="mono">Date</span><b class="ph">[Project date — to be provided]</b></div>
+          </div>
+          <p class="s-body">Sample paragraph for typographic evaluation only. Good interfaces feel inevitable: the hierarchy is clear, the spacing is deliberate, and the letterforms stay quiet enough to let the work speak. Numerals like 0123456789 and ligatures such as fi, fl and ff should look even and calm.</p>
+          <span class="s-btn">View Project →</span>
+        </section>
+      </div>
+      <div class="combo__specs" data-k="specs"></div>
+    </article>
+  </template>
+
+  <div class="callout">
+    <p><b>How to judge them:</b> look at the "Keyi He" name for character, the headline for rhythm at a smaller display size, the paragraph for comfort over several lines, and the mono metadata for how well it separates from the body text without shouting.</p>
+    <p><b>My read:</b> <b>A</b> is the most distinctive and closest to an art-directed editorial feel; Clash Display has sharp, confident shapes at medium weight. <b>C</b> is the most neutral/technical, but Space Grotesk is widely used in tech templates, so it is the least ownable. <b>B</b> is the warmest and most characterful, slightly less "Apple-precise". I would start from A and keep C as the safe fallback.</p>
+  </div>
+
+  <h2 class="sec">2 · Fonts you listed — sources and web-use licensing</h2>
+  <p class="sec-note">License summaries are for orientation. Read the license text at the source before launch.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Role</th><th>Font</th><th>Designer / foundry</th><th>Official source</th><th>License</th><th>Web use</th></tr></thead>
+    <tbody>
+      <tr><td>Display</td><td>Clash Display</td><td>Indian Type Foundry</td><td><a href="https://www.fontshare.com/fonts/clash-display">fontshare.com/fonts/clash-display</a></td><td><span class="lic">ITF Free Font License</span></td><td>Free for commercial use; self-host or Fontshare CDN. Font files may not be modified or redistributed.</td></tr>
+      <tr><td>Display</td><td>Space Grotesk</td><td>Florian Karsten</td><td><a href="https://fonts.google.com/specimen/Space+Grotesk">Google Fonts</a></td><td><span class="lic">SIL OFL 1.1</span></td><td>Free for commercial use; self-host or Google CDN.</td></tr>
+      <tr><td>Display</td><td>Bricolage Grotesque</td><td>Mathieu Triay</td><td><a href="https://fonts.google.com/specimen/Bricolage+Grotesque">Google Fonts</a></td><td><span class="lic">SIL OFL 1.1</span></td><td>Free for commercial use; variable font (optical size + weight).</td></tr>
+      <tr><td>Body</td><td>Satoshi</td><td>Indian Type Foundry</td><td><a href="https://www.fontshare.com/fonts/satoshi">fontshare.com/fonts/satoshi</a></td><td><span class="lic">ITF Free Font License</span></td><td>Same terms as Clash Display (see above).</td></tr>
+      <tr><td>Body</td><td>Manrope</td><td>Mikhail Sharanda</td><td><a href="https://fonts.google.com/specimen/Manrope">Google Fonts</a></td><td><span class="lic">SIL OFL 1.1</span></td><td>Free for commercial use; variable font.</td></tr>
+      <tr><td>Body</td><td>Inter</td><td>Rasmus Andersson</td><td><a href="https://rsms.me/inter/">rsms.me/inter</a> · <a href="https://fonts.google.com/specimen/Inter">Google Fonts</a></td><td><span class="lic">SIL OFL 1.1</span></td><td>Free for commercial use; self-host or CDN.</td></tr>
+      <tr><td>Technical</td><td>IBM Plex Mono</td><td>IBM (Bold Monday)</td><td><a href="https://github.com/IBM/plex">github.com/IBM/plex</a> · <a href="https://fonts.google.com/specimen/IBM+Plex+Mono">Google Fonts</a></td><td><span class="lic">SIL OFL 1.1</span></td><td>Free for commercial use.</td></tr>
+      <tr><td>Technical</td><td>JetBrains Mono</td><td>JetBrains</td><td><a href="https://www.jetbrains.com/lp/mono/">jetbrains.com/lp/mono</a> · <a href="https://fonts.google.com/specimen/JetBrains+Mono">Google Fonts</a></td><td><span class="lic">SIL OFL 1.1</span></td><td>Free for commercial use.</td></tr>
+      <tr><td>Technical</td><td>DM Mono</td><td>Colophon Foundry</td><td><a href="https://fonts.google.com/specimen/DM+Mono">Google Fonts</a></td><td><span class="lic">SIL OFL 1.1</span></td><td>Free for commercial use. Only Light, Regular, Medium (+ italics).</td></tr>
+    </tbody></table></div>
+
+  <h2 class="sec">3 · Additional typefaces worth testing</h2>
+  <p class="sec-note">Chosen to fit minimalist, precise, slightly futuristic work without looking decorative.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Suggested role</th><th>Font</th><th>Designer / foundry</th><th>Official source</th><th>License</th><th>Why consider it</th></tr></thead>
+    <tbody>
+      <tr><td>Display + body</td><td>Geist</td><td>Vercel (with Basement Studio)</td><td><a href="https://fonts.google.com/specimen/Geist">Google Fonts</a> · <a href="https://github.com/vercel/geist-font">GitHub</a></td><td><span class="lic">SIL OFL 1.1</span></td><td>Swiss-influenced and very clean; the closest to a "precise, Apple-adjacent" feel.</td></tr>
+      <tr><td>Technical</td><td>Geist Mono</td><td>Vercel</td><td><a href="https://fonts.google.com/specimen/Geist+Mono">Google Fonts</a></td><td><span class="lic">SIL OFL 1.1</span></td><td>Natural partner to Geist; quiet, even rhythm.</td></tr>
+      <tr><td>Body / UI</td><td>Instrument Sans</td><td>Rodrigo Fuenzalida &amp; Jordan Egstad</td><td><a href="https://fonts.google.com/specimen/Instrument+Sans">Google Fonts</a></td><td><span class="lic">SIL OFL 1.1</span></td><td>Slightly condensed, sharp, contemporary; has a width axis.</td></tr>
+      <tr><td>Editorial accent</td><td>Instrument Serif</td><td>Rodrigo Fuenzalida &amp; Jordan Egstad</td><td><a href="https://fonts.google.com/specimen/Instrument+Serif">Google Fonts</a></td><td><span class="lic">SIL OFL 1.1</span></td><td>A condensed display serif for rare italic accents against a sans system.</td></tr>
+      <tr><td>Display / body</td><td>General Sans</td><td>Indian Type Foundry</td><td><a href="https://www.fontshare.com/fonts/general-sans">fontshare.com/fonts/general-sans</a></td><td><span class="lic">ITF Free Font License</span></td><td>Friendly but precise grotesque; pairs with Clash Display's foundry.</td></tr>
+      <tr><td>Display</td><td>Cabinet Grotesk</td><td>Indian Type Foundry</td><td><a href="https://www.fontshare.com/fonts/cabinet-grotesk">fontshare.com/fonts/cabinet-grotesk</a></td><td><span class="lic">ITF Free Font License</span></td><td>Distinctive details with good readability at large sizes.</td></tr>
+      <tr><td>Display</td><td>Funnel Display</td><td>Google Fonts catalogue</td><td><a href="https://fonts.google.com/specimen/Funnel+Display">Google Fonts</a></td><td><span class="lic">SIL OFL 1.1</span></td><td>Modern grotesque with subtle quirks; verify on the page before adopting.</td></tr>
+    </tbody></table></div>
+  <div class="callout">
+    <p><b>Licensing in short.</b> <b>SIL OFL 1.1</b> fonts can be used commercially, embedded on websites, and self-hosted for free; they just can't be sold on their own. <b>ITF Free Font License</b> (Fontshare) allows personal and commercial use including self-hosting on your own site, but the font files can't be modified (including subsetting/format conversion, by the stricter reading) or passed on to others. Official text: <a href="https://www.fontshare.com/licenses/itf-ffl">Fontshare ITF-FFL</a> · <a href="https://openfontlicense.org/">SIL OFL</a>. Either choice is fine for a personal portfolio; OFL fonts are simply less to think about.</p>
+    <p>Designer/foundry names above are from memory of each project's page and the Google Fonts / Fontshare listings; confirm anything you plan to credit.</p>
+  </div>
+
+  <footer>Next step: tell me which combination (or a mix, e.g. A's display with Geist Mono) to apply, and I will replace the site's font system and tune sizes and tracking per hierarchy level.</footer>
+</div>
+
+<script>
+const combos = [
+  { id:"A", cls:"c-a", name:"Editorial", fonts:"Clash Display · Satoshi · IBM Plex Mono",
+    specs:"<b>Display</b> Clash Display 500 · tracking −0.03em · leading 0.92<br><b>Headline</b> 500 · −0.025em · 1.04<br><b>Body</b> Satoshi 400 · 0em · 1.6<br><b>Nav</b> Satoshi 500 · 0em<br><b>Technical</b> IBM Plex Mono 400 · +0.04em · uppercase" },
+  { id:"B", cls:"c-b", name:"Warm grotesque", fonts:"Bricolage Grotesque · Manrope · DM Mono",
+    specs:"<b>Display</b> Bricolage Grotesque 600 · −0.045em · 0.90<br><b>Headline</b> 600 · −0.035em · 1.02<br><b>Body</b> Manrope 400 · 0em · 1.65<br><b>Nav</b> Manrope 500 · 0em<br><b>Technical</b> DM Mono 400 · +0.03em · uppercase" },
+  { id:"C", cls:"c-c", name:"Technical neutral", fonts:"Space Grotesk · Inter · JetBrains Mono",
+    specs:"<b>Display</b> Space Grotesk 500 · −0.055em · 0.90<br><b>Headline</b> 500 · −0.04em · 1.04<br><b>Body</b> Inter 400 · −0.006em · 1.6<br><b>Nav</b> Inter 500 · −0.005em<br><b>Technical</b> JetBrains Mono 400 · +0.02em · uppercase" },
+];
+const grid = document.getElementById("grid"), tpl = document.getElementById("tpl");
+for (const c of combos) {
+  const n = tpl.content.cloneNode(true), el = n.firstElementChild;
+  el.classList.add(c.cls);
+  el.querySelector('[data-k=id]').textContent = c.id;
+  el.querySelector('[data-k=name]').textContent = c.name;
+  el.querySelector('[data-k=fonts]').textContent = c.fonts;
+  el.querySelector('[data-k=specs]').innerHTML = c.specs;
+  grid.append(n);
+}
+</script>
+</body>
+</html>
