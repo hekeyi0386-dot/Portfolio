@@ -2,11 +2,10 @@
 // Sound system — original, synthesized with the Web Audio API.
 // No audio files, no background music.
 //
-//  • First visit: a small, non-blocking notice asks whether to enable sound;
-//    silent until answered. The answer is remembered (localStorage "kh-sound").
-//    Later visits: sound stays on, with a brief "Turn off" hint at load.
-//    Browsers forbid audio before a user gesture: the answer click unlocks it,
-//    or the first click / tap / key press on a return visit.
+//  • ON by default. The header toggle turns it off and the choice is remembered
+//    (localStorage "kh-sound"). A brief, subtle hint at the toggle tells visitors
+//    they can turn it off. Browsers forbid audio before a user gesture, so
+//    sound starts at the first click / tap / key press — nothing plays before.
 //  • Everything is quiet: soft attacks, short decays, a master limiter
 //    and a little synthetic room (convolution reverb) for "space".
 //  • Cohesion: every sound draws pitches from one C-major-pentatonic
@@ -229,8 +228,8 @@ export const sound = {
   pageMounted() { secIdx = -1; secSuppress = now() + 900; clearTimeout(secTimer); lastHoverEl = null; },
 
   init() {
-    const saved = store.get();                // "on" | "off" | null (first visit)
-    pending = saved === null; enabled = saved === "on";
+    enabled = store.get() !== "off";          // default ON; only an explicit opt-out is remembered
+    pending = false;
     // Audio can only start after a user gesture; unlock on the first one.
     if (enabled) {
       const unlock = () => {
