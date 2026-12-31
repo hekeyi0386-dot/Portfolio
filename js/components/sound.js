@@ -86,11 +86,6 @@ function tone({ type = "sine", f, to, t = 0, a = 0.004, d = 0.12, g = 0.04, send
   o.start(t0); o.stop(t0 + a + d + 0.05); done(o);
 }
 
-/** Muted tap: short sine that falls in pitch through a low-pass, almost no tail. */
-function tap(f, t = 0, g = 0.05) {
-  tone({ f, to: f * 0.62, t, a: 0.002, d: 0.085, g, lp: 1400, send: 0.06 });
-}
-
 /** Filtered noise: a tick (short) or a sweep (f → to). */
 function noise({ t = 0, d = 0.015, g = 0.04, f = 3500, to, q = 1.2, send = 0.1 }) {
   const t0 = ctx.currentTime + 0.004 + t;
@@ -121,27 +116,14 @@ const lib = {
   off:       { gap: 0,   prio: 3, run: () => { tone({ f: N.G5, d: 0.12, g: 0.035, send: 0.3 }); tone({ f: N.C5, d: 0.2, g: 0.03, t: 0.07, send: 0.4 }); } },
 
   // Generic section change (About, Research, case study…): steps up the pentatonic scale.
-  section: { gap: 600, prio: 2, run: ({ index = 0, dir = 1 }) => {
-    const f = PENTA[(((dir < 0 ? index - 1 : index) % 5) + 5) % 5] * (dir < 0 ? 0.5 : 1); // scrolling back = lower step
-    tone({ f, d: 0.28, g: 0.022, send: 0.3 });
+  // Section change (all pages, incl. Work projects): steps up the C-major pentatonic scale —
+  // 1st section = do (C5), 2nd = re (D5), 3rd = mi (E5), then sol, la. Scrolling back steps lower.
+  section: { gap: 380, prio: 2, run: ({ index = 0, dir = 1 }) => {
+    const f = PENTA[(((dir < 0 ? index - 1 : index) % 5) + 5) % 5] * (dir < 0 ? 0.5 : 1);
+    tone({ f, d: 0.26, g: 0.034, send: 0.45 }); tone({ f: f * 1.5, d: 0.2, g: 0.012, t: 0.03, send: 0.5 });
   } },
 
-  // Project identities — each project selects one via data-sound.
-  // A different family from the UI chimes: soft, muted "taps" (a damped sine
-  // that drops in pitch, like a fingertip on a wooden block). No noise, no
-  // reverb tail, no shimmer. Projects differ by pitch and rhythm only.
-  knock: { gap: 600, prio: 2, run: ({ dir = 1 }) => {          // Lotus Food Company: one low tap
-    const f = dir < 0 ? 247 : 294;                              // B3 / D4
-    tap(f, 0, 0.05);
-  } },
-  drop: { gap: 600, prio: 2, run: ({ dir = 1 }) => {           // Human Trace: tap, softer echo-tap a step lower
-    const [a, b] = dir < 0 ? [262, 330] : [330, 262];           // E4→C4 (down) / C4→E4 (when scrolling back up)
-    tap(a, 0, 0.05); tap(b, 0.11, 0.028);
-  } },
-  twin: { gap: 600, prio: 2, run: ({ dir = 1 }) => {           // DAIVA: two quick light taps, higher
-    const f = dir < 0 ? 392 : 440;                              // G4 / A4
-    tap(f, 0, 0.04); tap(f, 0.07, 0.03);
-  } },
+  // Optional per-project override: set `sound: "<name>"` on a project and add a matching entry here.
 };
 
 // ── Public API ─────────────────────────────────────────────────
@@ -181,13 +163,13 @@ function onIndexChange(e) {
   clearTimeout(secTimer);
   // Debounce: during a fast scroll only the section we settle on makes a sound.
   secTimer = setTimeout(() => {
-    if (now() - secLast < 600) return;
+    if (now() - secLast < 380) return;
     secLast = now();
     const el = id && document.getElementById(id);
     const profile = el?.dataset.sound;
     if (profile && lib[profile]) play(profile, { dir });
     else play("section", { index: Math.max(0, index), dir });
-  }, 220);
+  }, 170);
 }
 
 function onHover(e) {

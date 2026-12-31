@@ -21,7 +21,7 @@ Works on GitHub Pages as-is (hash routing: `#/`, `#/project/<slug>`, `#/about` �
 `js/components/sound.js` — original Web Audio synthesis (no audio files, no background music).
 - **Off by default**; the header toggle ("Sound Off/On") turns it on and the choice is remembered in `localStorage` (`kh-sound`). After a reload audio unlocks on the first click/tap/key, as browsers require.
 - Sounds: hover, click, nav click, menu open/close, page out/in, return to Work, sound on/off, and section change. Section sounds fire only when the active sidebar item changes (debounced ~170 ms, 380 ms minimum gap), never per scroll event.
-- **Project sonic identities:** set `sound: "knock" | "drop" | "twin"` on a project in `js/data/projects.js`. Add a new one by adding an entry to `lib` in `sound.js`. All sounds share one C-major-pentatonic palette so any sequence stays consonant.
+- **Section sounds:** every active-section change (projects on Work, sections on other pages) steps up one scale: do · re · mi · sol · la (C-major pentatonic); scrolling back steps lower. Silent when returning to the hero. Optional per-project override: add `sound: "name"` to a project and a matching entry in `lib` in `sound.js`.
 - Everything works without sound; sound never carries information on its own.
 
 ## Typography
