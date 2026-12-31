@@ -4,6 +4,7 @@ import { initHeader } from "./components/header.js";
 import { initCursor } from "./components/cursor.js";
 import { initProgress } from "./components/progress.js";
 import { jumpTo } from "./components/indexNav.js";
+import { sound } from "./components/sound.js";
 import { homeView } from "./views/home.js";
 import { projectView } from "./views/project.js";
 import { pageView, hasPage } from "./views/page.js";
@@ -13,6 +14,7 @@ const wipe = document.querySelector(".wipe");
 const header = initHeader();
 const updateProgress = initProgress();
 initCursor();
+sound.init();
 
 history.scrollRestoration = "manual";
 document.getElementById("menu").addEventListener("click", (e) => {
@@ -42,11 +44,12 @@ function build(r) {
 async function render() {
   const r = parse();
   // Already on Work: brand / Work return to the hero instead of re-rendering.
-  if (current === r.key && r.name === "home") { toTop(); return; }
+  if (current === r.key && r.name === "home") { sound.play("home"); toTop(); return; }
   const view = build(r) || build({ name: "home" });
   const first = current === null;
   current = r.key;
 
+  if (!first) sound.play(r.name === "home" ? "home" : "pageOut"); // returning to Work has its own sound
   if (!first && !reduce()) { wipe.className = "wipe is-in"; await sleep(420); }
   cleanup();
   header.close();
@@ -55,9 +58,11 @@ async function render() {
   document.title = view.title ? `${view.title} — ${site.name}` : `${site.name} — Portfolio`;
   header.setActive(r.name === "project" || r.name === "home" ? "work" : r.route);
   header.setIndex(view.indexItems, view.indexTitle);
+  sound.pageMounted();
   cleanup = view.mount(app) || (() => {});
   updateProgress();
   document.documentElement.classList.add("is-ready");
+  if (!first && r.name !== "home") sound.play("pageIn");
   if (!first && !reduce()) { wipe.className = "wipe is-out"; await sleep(520); wipe.className = "wipe"; }
   if (!first) { (app.querySelector("h1") || app).setAttribute("tabindex", "-1"); app.querySelector("h1")?.focus({ preventScroll: true }); }
 }
@@ -65,7 +70,7 @@ async function render() {
 // Clicking the brand / Work while already at that hash fires no hashchange.
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href="#/"], a[href="#/work"]');
-  if (a && current === "home") { e.preventDefault(); header.close(); toTop(); }
+  if (a && current === "home") { e.preventDefault(); header.close(); sound.play("home"); toTop(); }
 });
 addEventListener("hashchange", render);
 render();

@@ -17,6 +17,13 @@ Works on GitHub Pages as-is (hash routing: `#/`, `#/project/<slug>`, `#/about` �
 | Case-study sections | `js/views/project.js` → `SECTIONS` (10 sections; content comes from `project.caseStudy`) |
 | Colours, type, spacing, motion | `css/tokens.css` |
 
+## Sound
+`js/components/sound.js` — original Web Audio synthesis (no audio files, no background music).
+- **Off by default**; the header toggle ("Sound Off/On") turns it on and the choice is remembered in `localStorage` (`kh-sound`). After a reload audio unlocks on the first click/tap/key, as browsers require.
+- Sounds: hover, click, nav click, menu open/close, page out/in, return to Work, sound on/off, and section change. Section sounds fire only when the active sidebar item changes (debounced ~170 ms, 380 ms minimum gap), never per scroll event.
+- **Project sonic identities:** set `sound: "bell" | "glide" | "pulse"` on a project in `js/data/projects.js`. Add a new one by adding an entry to `lib` in `sound.js`. All sounds share one C-major-pentatonic palette so any sequence stays consonant.
+- Everything works without sound; sound never carries information on its own.
+
 ## System notes
 - Yellow `#FFD60A` is a signal colour (active nav, hover, progress, markers, "content needed"). It is never used as text on light backgrounds (1.3:1 contrast).
 - Motion: char reveals, scroll reveals, preview parallax, yellow page wipe, cursor — all disabled/simplified under `prefers-reduced-motion`. Cursor is only enabled for fine pointers.

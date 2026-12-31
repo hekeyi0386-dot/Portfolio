@@ -17,7 +17,7 @@ function projectSection(p, i) {
     : `<div class="preview__art preview--${p.tone}">${artwork(p.pattern, p.tone)}
          <span class="media__label" data-placeholder>[Project image — to be uploaded]</span></div>`;
   return `
-  <section class="project" id="${esc(p.slug)}" aria-labelledby="${esc(p.slug)}-t">
+  <section class="project" id="${esc(p.slug)}" data-sound="${esc(p.sound || "")}" aria-labelledby="${esc(p.slug)}-t">
     <header class="project__head">
       <p class="eyebrow" data-reveal><span class="eyebrow__n">${pad(i + 1)}</span> / ${pad(projects.length)}</p>
       <h2 class="project__title split" id="${esc(p.slug)}-t" aria-label="${esc(p.title)}">${splitChars(p.title)}</h2>

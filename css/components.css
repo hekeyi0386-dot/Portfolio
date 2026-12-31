@@ -84,3 +84,19 @@
 @keyframes pulse { 50% { transform: scale(1.7); opacity: 0.55; } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .media--art { background: none; }
+
+/* ── Sound toggle (header) ── */
+.header__right { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 34px); }
+.sound-toggle { position: relative; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 2px; color: var(--gray-ink); font: 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; transition: color var(--t-fast); }
+.sound-toggle b { font-weight: 400; }
+.sound-toggle::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 3px; background: var(--yellow); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.45s var(--ease); }
+.sound-toggle:hover { color: var(--ink); }
+.sound-toggle.is-on { color: var(--ink); }
+.sound-toggle.is-on::after { transform: scaleX(1); }
+.sound-toggle__bars { display: inline-flex; align-items: center; gap: 2px; height: 12px; }
+.sound-toggle__bars i { width: 2px; height: 2px; background: currentColor; border-radius: 1px; transition: height 0.4s var(--ease); }
+.sound-toggle.is-on .sound-toggle__bars i { height: 10px; animation: eq 1.6s var(--ease-io) infinite alternate; }
+.sound-toggle.is-on .sound-toggle__bars i:nth-child(2) { animation-delay: -0.5s; height: 6px; }
+.sound-toggle.is-on .sound-toggle__bars i:nth-child(3) { animation-delay: -1s; height: 8px; }
+@keyframes eq { 50% { transform: scaleY(0.4); } }
+@media (max-width: 1023px) { .header__right { gap: 18px; } }
