@@ -2,9 +2,11 @@
 // Sound system — original, synthesized with the Web Audio API.
 // No audio files, no background music.
 //
-//  • ON by default, remembered per visitor (localStorage "kh-sound"); the
-//    header toggle turns it off. Browsers forbid audio before a user gesture,
-//    so the first click / tap / key press unlocks it — nothing plays before.
+//  • First visit: a small, non-blocking notice asks whether to enable sound;
+//    silent until answered. The answer is remembered (localStorage "kh-sound").
+//    Later visits: sound stays on, with a brief "Turn off" hint at load.
+//    Browsers forbid audio before a user gesture: the answer click unlocks it,
+//    or the first click / tap / key press on a return visit.
 //  • Everything is quiet: soft attacks, short decays, a master limiter
 //    and a little synthetic room (convolution reverb) for "space".
 //  • Cohesion: every sound draws pitches from one C-major-pentatonic
@@ -18,13 +20,13 @@ const N = { A4: 440, C5: 523.25, D5: 587.33, E5: 659.25, G4: 392, G5: 783.99, A5
 const PENTA = [N.C5, N.D5, N.E5, N.G5, N.A5];
 
 let ctx = null, master = null, verb = null, noiseBuf = null;
-let enabled = false, unlocked = false, voices = 0;
+let enabled = false, pending = false, unlocked = false, voices = 0;   // pending = first visit, not answered yet
 let lastRoute = -1e9, lastAny = 0, lastHoverEl = null, lastMove = 0;
 const last = {};            // per-sound cooldown timestamps
 const listeners = new Set();
 
 const store = {
-  get() { try { return localStorage.getItem(KEY) !== "off"; } catch { return true; } },   // default: ON (until the visitor turns it off)
+  get() { try { const v = localStorage.getItem(KEY); return v === "on" || v === "off" ? v : null; } catch { return null; } }, // null = first visit
   set(on) { try { localStorage.setItem(KEY, on ? "on" : "off"); } catch { /* private mode */ } },
 };
 const now = () => performance.now();
@@ -156,6 +158,7 @@ function play(name, arg = {}) {
 }
 
 function setEnabled(on, { silent = false } = {}) {
+  pending = false;                          // any explicit choice answers the first-visit question
   if (on) {
     if (!ensureContext()) return false;
     enabled = true; store.set(true);
@@ -164,7 +167,7 @@ function setEnabled(on, { silent = false } = {}) {
     if (running() && !silent) play("off");
     enabled = false; store.set(false);
   }
-  listeners.forEach((fn) => fn(enabled));
+  listeners.forEach((fn) => fn(enabled, pending));
   return true;
 }
 
@@ -213,16 +216,21 @@ function onClick(e) {
 
 export const sound = {
   get enabled() { return enabled; },
+  /** "on" | "off" | "pending" (first visit, not answered yet — silent until answered). */
+  get status() { return pending ? "pending" : enabled ? "on" : "off"; },
+  turnOn() { return setEnabled(true); },
+  turnOff() { return setEnabled(false); },
   play,
   /** True if a page-link motif played in the last `ms` ms (used to skip the generic page-change sound). */
   recentRoute(ms = 900) { return now() - lastRoute < ms; },
   toggle() { return setEnabled(!enabled); },
-  onChange(fn) { listeners.add(fn); fn(enabled); return () => listeners.delete(fn); },
+  onChange(fn) { listeners.add(fn); fn(enabled, pending); return () => listeners.delete(fn); },
   /** Call when a new page mounts: resets section tracking and mutes the initial index event. */
   pageMounted() { secIdx = -1; secSuppress = now() + 900; clearTimeout(secTimer); lastHoverEl = null; },
 
   init() {
-    enabled = store.get();                    // remembered preference (default: on)
+    const saved = store.get();                // "on" | "off" | null (first visit)
+    pending = saved === null; enabled = saved === "on";
     // Audio can only start after a user gesture; unlock on the first one.
     if (enabled) {
       const unlock = () => {
@@ -241,6 +249,6 @@ export const sound = {
       if (!ctx) return;
       if (document.hidden) ctx.suspend(); else if (enabled && unlocked) ctx.resume();
     });
-    listeners.forEach((fn) => fn(enabled));
+    listeners.forEach((fn) => fn(enabled, pending));
   },
 };

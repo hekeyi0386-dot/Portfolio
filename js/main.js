@@ -5,6 +5,7 @@ import { initCursor } from "./components/cursor.js";
 import { initProgress } from "./components/progress.js";
 import { jumpTo } from "./components/indexNav.js";
 import { sound } from "./components/sound.js";
+import { initSoundNotice } from "./components/soundNotice.js";
 import { homeView } from "./views/home.js";
 import { projectView } from "./views/project.js";
 import { pageView, hasPage } from "./views/page.js";
@@ -15,6 +16,7 @@ const header = initHeader();
 const updateProgress = initProgress();
 initCursor();
 sound.init();
+initSoundNotice();
 
 history.scrollRestoration = "manual";
 document.getElementById("menu").addEventListener("click", (e) => {
