@@ -19,7 +19,7 @@ Works on GitHub Pages as-is (hash routing: `#/`, `#/project/<slug>`, `#/about` �
 
 ## Sound
 `js/components/sound.js` — original Web Audio synthesis (no audio files, no background music).
-- **On by default.** On each load (while sound is on) the header toggle gets a very soft yellow glow that fades in and out over ~3 s, in sync with one delicate intro "ding" (once per load, never on in-app navigation; if the browser blocks audio, both happen on the first click/tap/key). A saved mute shows and plays nothing. Code: `js/components/soundHint.js`. To make sound off by default, change `!== "off"` to `=== "on"` in `sound.js` (`init`).
+- **On by default.** On each load (while sound is on) the header toggle gets a very soft yellow glow that fades in and out over ~3 s (no intro sound). A saved mute shows nothing. Code: `js/components/soundHint.js`. To make sound off by default, change `!== "off"` to `=== "on"` in `sound.js` (`init`).
 - Page links (Research, Playground, About, Résumé, Contact) each play a short motif of at most 3 notes, all different (`MOTIFS` in `sound.js`) instead of the generic click + page-change sound.
 - Sounds: hover, click, nav click, menu open/close, page out/in, return to Work, sound on/off, and section change. Section sounds fire only when the active sidebar item changes (debounced ~170 ms, 380 ms minimum gap), never per scroll event.
 - **Section sounds:** every active-section change (projects on Work, sections on other pages) steps up one scale: do · re · mi · sol · la (C-major pentatonic); scrolling back steps lower. Silent when returning to the hero. Optional per-project override: add `sound: "name"` to a project and a matching entry in `lib` in `sound.js`.

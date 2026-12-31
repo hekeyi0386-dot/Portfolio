@@ -1,9 +1,7 @@
 import { sound } from "./sound.js";
 
 // On each load (while sound is on) the Sound toggle gets a very soft yellow glow that
-// fades in and out over ~3 s, in sync with the one-time intro ding (once per load,
-// never on in-app navigation). If the browser blocks audio, the ding — and a replay of
-// the glow — happen on the first eligible interaction. A saved mute shows/plays nothing.
+// fades in and out over ~3 s. A saved mute shows nothing.
 const GLOW_MS = 3000;      // matches the CSS animation
 
 export function initSoundHint(toggle) {
@@ -22,6 +20,5 @@ export function initSoundHint(toggle) {
   setTimeout(() => {
     if (gone) return;
     glow();
-    sound.intro(glow);                        // ding now if allowed; otherwise on first gesture (+ replay the glow)
   }, 1100);
 }

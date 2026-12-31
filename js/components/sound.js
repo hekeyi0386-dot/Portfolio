@@ -20,7 +20,6 @@ const PENTA = [N.C5, N.D5, N.E5, N.G5, N.A5];
 
 let ctx = null, master = null, verb = null, noiseBuf = null;
 let enabled = false, pending = false, unlocked = false, voices = 0;   // pending = first visit, not answered yet
-let introWanted = false, introDone = false, introCb = null;
 let lastRoute = -1e9, lastAny = 0, lastHoverEl = null, lastMove = 0;
 const last = {};            // per-sound cooldown timestamps
 const listeners = new Set();
@@ -120,8 +119,6 @@ const motifSound = ({ notes, step }) => ({ gap: 400, prio: 2, run: () => notes.f
 // ── Sound library ──────────────────────────────────────────────
 // Each entry: { gap: min ms between plays, prio: 0 low … 2 high, run(arg) }
 const lib = {
-  // Intro "ding": one crisp, delicate electronic tone (C7 + a faint G7), played once on entry.
-  ding:      { gap: 0,   prio: 3, run: () => { tone({ f: 2093, a: 0.002, d: 0.55, g: 0.028, send: 0.3 }); tone({ f: 3136, a: 0.002, d: 0.3, g: 0.007, send: 0.3 }); } },
   hover:     { gap: 90,  prio: 0, run: () => tone({ f: 2400, d: 0.03, g: 0.012, send: 0.05 }) },
   click:     { gap: 60,  prio: 1, run: () => { noise({ d: 0.012, g: 0.05, f: 4200 }); tone({ type: "triangle", f: 880, to: 620, d: 0.06, g: 0.045, send: 0.15 }); } },
   nav:       { gap: 60,  prio: 1, run: () => { noise({ d: 0.012, g: 0.04, f: 3200 }); tone({ f: 740, d: 0.09, g: 0.04, send: 0.2 }); tone({ f: 1110, d: 0.07, g: 0.016, t: 0.01, send: 0.2 }); } },
@@ -157,14 +154,6 @@ function play(name, arg = {}) {
   last[name] = lastAny = t;
   if (name.startsWith("route:")) lastRoute = t;
   try { s.run(arg); } catch { /* never let audio break the UI */ }
-}
-
-// Intro ding: plays at most once per page load, never again on in-app navigation.
-function fireIntro(deferred) {
-  if (introDone || !introWanted || !enabled) return false;
-  introDone = true; play("ding");
-  if (deferred) introCb?.();                // let the caller re-sync its visual
-  return true;
 }
 
 function setEnabled(on, { silent = false } = {}) {
@@ -228,18 +217,6 @@ export const sound = {
   get enabled() { return enabled; },
   /** "on" | "off" | "pending" (first visit, not answered yet — silent until answered). */
   get status() { return pending ? "pending" : enabled ? "on" : "off"; },
-  /**
-   * Play the one-time intro ding. Returns true if it played right now (autoplay allowed).
-   * If the browser blocks audio, it plays after the first eligible gesture and `onDeferred`
-   * is called then so the visual can be replayed in sync. A saved mute is respected.
-   */
-  intro(onDeferred) {
-    if (!enabled || introDone) return false;
-    introWanted = true; introCb = onDeferred;
-    if (!ensureContext()) return false;
-    if (ctx.state === "running") { unlocked = true; return fireIntro(false); }
-    return false;
-  },
   turnOn() { return setEnabled(true); },
   turnOff() { return setEnabled(false); },
   play,
@@ -255,14 +232,10 @@ export const sound = {
     pending = false;
     // Audio can only start after a user gesture; unlock on the first one.
     if (enabled) {
-      const unlock = (e) => {
+      const unlock = () => {
         removeEventListener("pointerdown", unlock, true); removeEventListener("keydown", unlock, true); removeEventListener("touchend", unlock, true);
         if (!enabled || !ensureContext()) return;
-        const onToggle = !!e?.target?.closest?.(".sound-toggle");   // they are about to change sound themselves
-        ctx.resume().then(() => {
-          unlocked = true;
-          if (introWanted && !introDone) { if (onToggle) introDone = true; else fireIntro(true); }
-        });
+        ctx.resume().then(() => { unlocked = true; });
       };
       addEventListener("pointerdown", unlock, true); addEventListener("keydown", unlock, true); addEventListener("touchend", unlock, true);
     }
