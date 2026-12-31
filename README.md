@@ -19,7 +19,7 @@ Works on GitHub Pages as-is (hash routing: `#/`, `#/project/<slug>`, `#/about` �
 
 ## Sound
 `js/components/sound.js` — original Web Audio synthesis (no audio files, no background music).
-- **Off by default**; the header toggle ("Sound Off/On") turns it on and the choice is remembered in `localStorage` (`kh-sound`). After a reload audio unlocks on the first click/tap/key, as browsers require.
+- **On by default**; the header toggle ("Sound On/Off") turns it off and the choice is remembered in `localStorage` (`kh-sound`). Browsers forbid audio before a user gesture, so sound starts at the visitor's first click/tap/key press. To make it off by default again, change `!== "off"` to `=== "on"` in `store.get()` (`sound.js`).
 - Page links (Research, Playground, About, Résumé, Contact) each play a short motif of at most 3 notes, all different (`MOTIFS` in `sound.js`) instead of the generic click + page-change sound.
 - Sounds: hover, click, nav click, menu open/close, page out/in, return to Work, sound on/off, and section change. Section sounds fire only when the active sidebar item changes (debounced ~170 ms, 380 ms minimum gap), never per scroll event.
 - **Section sounds:** every active-section change (projects on Work, sections on other pages) steps up one scale: do · re · mi · sol · la (C-major pentatonic); scrolling back steps lower. Silent when returning to the hero. Optional per-project override: add `sound: "name"` to a project and a matching entry in `lib` in `sound.js`.

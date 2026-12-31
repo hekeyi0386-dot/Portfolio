@@ -2,10 +2,9 @@
 // Sound system — original, synthesized with the Web Audio API.
 // No audio files, no background music.
 //
-//  • OFF by default. Only a deliberate click on the Sound toggle turns it
-//    on. The choice is remembered (localStorage); after a reload the
-//    toggle shows "On" and audio unlocks on the visitor's first gesture
-//    (browsers forbid starting audio before one).
+//  • ON by default, remembered per visitor (localStorage "kh-sound"); the
+//    header toggle turns it off. Browsers forbid audio before a user gesture,
+//    so the first click / tap / key press unlocks it — nothing plays before.
 //  • Everything is quiet: soft attacks, short decays, a master limiter
 //    and a little synthetic room (convolution reverb) for "space".
 //  • Cohesion: every sound draws pitches from one C-major-pentatonic
@@ -25,7 +24,7 @@ const last = {};            // per-sound cooldown timestamps
 const listeners = new Set();
 
 const store = {
-  get() { try { return localStorage.getItem(KEY) === "on"; } catch { return false; } },
+  get() { try { return localStorage.getItem(KEY) !== "off"; } catch { return true; } },   // default: ON (until the visitor turns it off)
   set(on) { try { localStorage.setItem(KEY, on ? "on" : "off"); } catch { /* private mode */ } },
 };
 const now = () => performance.now();
@@ -223,7 +222,7 @@ export const sound = {
   pageMounted() { secIdx = -1; secSuppress = now() + 900; clearTimeout(secTimer); lastHoverEl = null; },
 
   init() {
-    enabled = store.get();                    // remembered preference (default: off)
+    enabled = store.get();                    // remembered preference (default: on)
     // Audio can only start after a user gesture; unlock on the first one.
     if (enabled) {
       const unlock = () => {
