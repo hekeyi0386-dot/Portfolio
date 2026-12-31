@@ -24,6 +24,9 @@ Works on GitHub Pages as-is (hash routing: `#/`, `#/project/<slug>`, `#/about` �
 - **Project sonic identities:** set `sound: "bell" | "glide" | "pulse"` on a project in `js/data/projects.js`. Add a new one by adding an entry to `lib` in `sound.js`. All sounds share one C-major-pentatonic palette so any sequence stays consonant.
 - Everything works without sound; sound never carries information on its own.
 
+## Typography
+Combination **A**: Clash Display (display) · Satoshi (body, navigation) · IBM Plex Mono (numbers, coordinates, dates, metadata). Clash Display and Satoshi load from Fontshare (ITF Free Font License), IBM Plex Mono from Google Fonts (OFL) — see the `<link>`s in `index.html`. Roles, weights and tracking live in `css/tokens.css` (`--font-display/-sans/-mono`) and the display rules in `css/views.css`. `typography.html` is the original comparison page. To self-host instead, download the files from the sources and replace the `<link>`s with `@font-face`.
+
 ## System notes
 - Yellow `#FFD60A` is a signal colour (active nav, hover, progress, markers, "content needed"). It is never used as text on light backgrounds (1.3:1 contrast).
 - Motion: char reveals, scroll reveals, preview parallax, yellow page wipe, cursor — all disabled/simplified under `prefers-reduced-motion`. Cursor is only enabled for fine pointers.

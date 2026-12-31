@@ -17,10 +17,11 @@
   --tint: #F0F0F1;
   --gray-ink: #6E6E73; /* AA-compliant gray for small text on --bg */
 
-  --font-sans: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont,
-    "Inter", "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "New York", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  /* Typography system A — chosen from typography.html.
+     display: Clash Display · body & nav: Satoshi · technical: IBM Plex Mono */
+  --font-display: "Clash Display", "Satoshi", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Satoshi", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --gutter: clamp(20px, 4vw, 56px);
   --index-w: 208px;           /* persistent project index width (desktop) */
