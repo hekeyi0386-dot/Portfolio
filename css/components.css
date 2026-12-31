@@ -101,29 +101,8 @@
 @keyframes eq { 50% { transform: scaleY(0.4); } }
 @media (max-width: 1023px) { .header__right { gap: 18px; } }
 
-/* ── Sound hint: one gentle flash on the toggle + a thin tooltip ── */
-.sound-toggle::before { content: ""; position: absolute; inset: 8px -8px; border-radius: 999px; background: var(--yellow); opacity: 0; pointer-events: none; z-index: -1; }
-.sound-toggle.is-nudge::before { animation: nudge 3s ease-in-out 1 both; }
-.sound-toggle.is-nudge .sound-toggle__bars { animation: pop 0.6s var(--ease) 1; }
-/* three soft pulses over 3 s; the first lands with the intro ding */
-@keyframes nudge {
-  0%   { opacity: 0;    transform: scale(0.94); }
-  8%   { opacity: 0.6;  transform: scale(1); }
-  33%  { opacity: 0.18; transform: scale(0.98); }
-  41%  { opacity: 0.55; transform: scale(1); }
-  66%  { opacity: 0.16; transform: scale(0.98); }
-  74%  { opacity: 0.5;  transform: scale(1); }
-  100% { opacity: 0;    transform: scale(0.96); }
-}
-@keyframes pop { 40% { transform: scale(1.35); } }
-.sound-hint {
-  position: fixed; top: calc(var(--header-h) + 8px); right: var(--gutter); z-index: 66; max-width: calc(100vw - 16px);
-  font: 12px/1.3 var(--font-sans); color: var(--ink-2); white-space: nowrap; pointer-events: none;   /* plain text: no box, border or background */
-  text-shadow: 0 0 8px var(--bg), 0 0 2px var(--bg);                                                  /* keeps it legible over the dot grid */
-  opacity: 0; transform: translateY(-4px); transition: opacity 0.5s var(--ease), transform 0.6s var(--ease);
-}
-.sound-hint.is-in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  .sound-hint { transform: none; }
-  .sound-toggle.is-nudge::before { animation: none !important; opacity: 0.4; }   /* static highlight, no pulsing */
-}
+/* ── Sound toggle intro cue: a very soft yellow glow, fading in and out over ~3 s ── */
+.sound-toggle::before { content: ""; position: absolute; inset: 6px -14px; border-radius: 999px; background: var(--yellow); filter: blur(11px); opacity: 0; pointer-events: none; z-index: -1; }
+.sound-toggle.is-nudge::before { animation: glow 3s ease-in-out 1 both; }
+@keyframes glow { 0%, 100% { opacity: 0; } 50% { opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .sound-toggle.is-nudge::before { animation: none !important; opacity: 0.3; } }   /* static soft glow, no fading */
