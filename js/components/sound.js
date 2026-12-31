@@ -105,7 +105,7 @@ function noise({ t = 0, d = 0.015, g = 0.04, f = 3500, to, q = 1.2, send = 0.1 }
 // All notes come from the same pentatonic palette.
 const MOTIFS = {
   research:   { notes: [N.A4, N.D5, N.A5], step: 0.10 },   // rising leaps, open — a question
-  playground: { notes: [N.E5, N.E5, N.A5], step: 0.055 },  // two quick taps, then a hop — bouncy
+  playground: { notes: [N.E5, N.A5, N.C6], step: 0.07 },   // bright quick rise, high register — playful (no repeated notes)
   about:      { notes: [N.G5, N.E5, N.C5], step: 0.13 },   // slow descending steps — settling in
   resume:     { notes: [N.G4, N.D5, N.G4], step: 0.11 },   // low–high–low arch — steady, formal
   contact:    { notes: [N.E5, N.C5, N.G5], step: 0.085 },  // zig-zag — reaching out
