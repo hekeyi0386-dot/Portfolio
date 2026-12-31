@@ -101,18 +101,19 @@ function noise({ t = 0, d = 0.015, g = 0.04, f = 3500, to, q = 1.2, send = 0.1 }
   s.start(t0, Math.random() * 0.5); s.stop(t0 + d + 0.05); done(s);
 }
 
-// Multi-note motifs for the page links (Research … Contact). Short, all in the
-// same pentatonic palette; each has its own contour so pages are recognisable.
+// Page-link motifs: at most THREE notes, clean sine tones (no overtones, almost no
+// reverb), each with a different contour / rhythm / register so no two are alike.
+// All notes come from the same pentatonic palette.
 const MOTIFS = {
-  research:   [N.C5, N.D5, N.G5],            // do re sol — rising, curious
-  playground: [N.E5, N.G5, N.E5, N.A5],      // bouncy
-  about:      [N.C5, N.E5, N.G5],            // open triad — warm
-  resume:     [N.D5, N.A5, N.G5],            // steady, settles
-  contact:    [N.A5, N.G5, N.E5, N.C5],      // falling — reaching out
+  research:   { notes: [N.A4, N.D5, N.A5], step: 0.10 },   // rising leaps, open — a question
+  playground: { notes: [N.E5, N.E5, N.A5], step: 0.055 },  // two quick taps, then a hop — bouncy
+  about:      { notes: [N.G5, N.E5, N.C5], step: 0.13 },   // slow descending steps — settling in
+  resume:     { notes: [N.G4, N.D5, N.G4], step: 0.11 },   // low–high–low arch — steady, formal
+  contact:    { notes: [N.E5, N.C5, N.G5], step: 0.085 },  // zig-zag — reaching out
 };
-const motifSound = (notes) => ({ gap: 400, prio: 2, run: () => notes.forEach((f, i) => {
-  tone({ f, d: 0.24, g: 0.03, t: i * 0.075, send: 0.45 });
-  if (i === notes.length - 1) tone({ f: f * 1.5, d: 0.3, g: 0.01, t: i * 0.075 + 0.02, send: 0.55 });   // soft fifth on the last note
+const motifSound = ({ notes, step }) => ({ gap: 400, prio: 2, run: () => notes.forEach((f, i) => {
+  const last = i === notes.length - 1;
+  tone({ f, d: last ? 0.26 : step * 1.4, g: 0.03, t: i * step, send: 0.12 });   // short notes don't overlap; only the last rings
 }) });
 
 // ── Sound library ──────────────────────────────────────────────
